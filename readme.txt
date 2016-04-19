@@ -119,4 +119,8 @@ Call shortcode to your php template file using
 = 1.0 =
 * First Release
 
+= 1.1 =
+* Add to cart button fixing.
+* Fatal error fixing.
+
 

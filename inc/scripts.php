@@ -15,3 +15,4 @@ if (!function_exists('sp_wps_scripts_style')) {
 	add_action('wp_enqueue_scripts', 'sp_wps_scripts_style');
 }
 
+
