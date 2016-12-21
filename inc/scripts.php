@@ -16,3 +16,11 @@ if (!function_exists('sp_wps_scripts_style')) {
 }
 
 
+// Load WP Color Picker
+add_action( 'load-widgets.php', 'wpsf_widget_color_picker' );
+
+function wpsf_widget_color_picker() {
+	wp_enqueue_style( 'wp-color-picker' );
+	wp_enqueue_script( 'wp-color-picker' );
+}
+

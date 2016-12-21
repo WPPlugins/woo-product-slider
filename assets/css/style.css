@@ -140,3 +140,9 @@ div.wpsf-slider-section .wpsf-product-section h2.sp-not-found-any-product-f{
     font-weight: 400;
     color: red;
 }
+
+.widget_woo_product_slider_widget_content .wpsf-slider-section .wpsf-product,
+.widget_woo_product_slider_widget_content div.wpsf-slider-section .wpsf-product-section{
+    margin-left: 0;
+}
+

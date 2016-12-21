@@ -3,13 +3,14 @@
 // woocommerce product slider shortcode
 function woo_product_slider_free_shortcode( $atts ) {
 	extract( shortcode_atts( array(
-		'id'          => '01',
-		'title'       => '',
-		'color'       => '#e74c3c',
-		'bullets'     => 'true',
-		'nav'         => 'true',
-		'time'        => '5000',
-		'stoponhover' => 'true',
+		'id'            => '01',
+		'title'         => '',
+		'color'         => '#e74c3c',
+		'pagination'    => 'true',
+		'nav'           => 'true',
+		'auto_play'     => 'true',
+		'items'         => '4',
+		'stop_on_hover' => 'true',
 	), $atts, 'woo-product-slider' ) );
 
 
@@ -35,13 +36,13 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
     <script type="text/javascript">
     jQuery(document).ready(function() {
 		jQuery("#sp-woo-product-slider-free' . $id . '").owlCarousel({
-			items: 4,
+			items: '. $items .',
 			navigation: ' . $nav . ',
 			navigationText: ["<",">"],
 			autoHeight: false,
-			autoPlay: ' . $time . ',
-			pagination: ' . $bullets . ',
-			stopOnHover: ' . $stoponhover . ',
+			autoPlay: ' . $auto_play . ',
+			pagination: ' . $pagination . ',
+			stopOnHover: ' . $stop_on_hover . ',
 		});
 
     });
@@ -51,7 +52,7 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 	$outline .= '<h2 class="wpsf-section-title">' . $title . '</h2>';
 	$outline .= '<div id="sp-woo-product-slider-free' . $id . '" class="wpsf-product-section">';
 
-	if( $que->have_posts() ){
+	if ( $que->have_posts() ) {
 		while ( $que->have_posts() ) : $que->the_post();
 			global $product;
 
@@ -73,7 +74,7 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 			$outline .= '</div>';
 
 		endwhile;
-	}else{
+	} else {
 		$outline .= '<h2 class="sp-not-found-any-product-f">' . __( 'Not found any product', 'woo_product_slider' ) . '</h2>';
 	}
 	$outline .= '</div>';
