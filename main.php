@@ -5,12 +5,12 @@ Description: This plugin will enable WooCommerce Product Slider in your WordPres
 Plugin URI: http://shapedplugin.com/plugin/woocommerce-product-slider-pro
 Author: ShapedPlugin
 Author URI: http://shapedplugin.com
-Version: 1.2
+Version: 1.3
 */
 
 
 /* Define */
-define( 'SP_WPS_URL', WP_PLUGIN_URL . '/' . plugin_basename( dirname( __FILE__ ) ) . '/' );
+define( 'SP_WPS_URL', plugins_url('/') . plugin_basename( dirname( __FILE__ ) ) . '/' );
 define( 'SP_WPS_PATH', plugin_dir_path( __FILE__ ) );
 
 
@@ -25,7 +25,6 @@ function woo_product_slider_action_links( $links ) {
 
 	return $links;
 }
-
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'woo_product_slider_action_links' );
 
 
@@ -35,7 +34,6 @@ function shaped_plugin_wpsf_active_redirect( $plugin ) {
 		exit( wp_redirect( admin_url( 'options-general.php' ) ) );
 	}
 }
-
 add_action( 'activated_plugin', 'shaped_plugin_wpsf_active_redirect' );
 
 
@@ -43,7 +41,6 @@ add_action( 'activated_plugin', 'shaped_plugin_wpsf_active_redirect' );
 function add_shaped_plugin_wpsf_options_framwrork() {
 	add_options_page( 'Woo Product Slider Help', '', 'manage_options', 'wpsf-settings', 'wpsf_options_framwrork' );
 }
-
 add_action( 'admin_menu', 'add_shaped_plugin_wpsf_options_framwrork' );
 
 
@@ -53,7 +50,6 @@ if ( is_admin() ) : // Load only if we are viewing an admin page
 		// Register settings and call sanitation functions
 		register_setting( 'wpsf_p_options', 'wpsf_options', 'wpsf_validate_options' );
 	}
-
 	add_action( 'admin_init', 'shaped_plugin_wpsf_register_settings' );
 
 
@@ -206,8 +202,3 @@ function shaped_plugin_wpsf_redirect() {
 		}
 	}
 }
-
-
-?>
-
-

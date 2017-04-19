@@ -4,26 +4,23 @@ Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider
 
 Requires at least: 4.0
-Tested up to: 4.7
+Tested up to: 4.7.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 WooCommerce Product Slider is an amazing product slider to slide your WooCommerce Product that comes with tons of features.
 
 == Description ==
+[Live Demo](http://shapedplugin.com/demo/plugin1/woocommerce-product-slider-pro/) | [Upgrade to PRO](http://shapedplugin.com/plugin/woocommerce-product-slider-pro/) | [Documentation](https://shapedplugin.com/docs/docs/woocommerce-product-slider-pro/) | [Support](https://shapedplugin.com/support/)
+
+[youtube https://www.youtube.com/watch?v=WBYxYFvbzs0]
 
 <p>WooCommerce Product Slider is an amazing product slider to slide your WooCommerce Products. You can easily display this advanced slider in your theme/WordPress site using shortcode in your pages, posts, and even sidebar/widget area or anywhere. It supports latest/recent product slider. It comes with built-in shortcode system to easily control the look and function of the slideshow.</p>
 
 <p>You can add slider via WP Editor, widget which allows you to add it everywhere. Every option in the plugin has its own default value, so you can use the plugin like plug and play and be ready in seconds.</p>
 
 
-<ul>
-	<li><a href="http://shapedplugin.com/demo/plugin1/woocommerce-product-slider-pro/">View Live Demo</a></li>
-	<li><a href="http://shapedplugin.com/plugin/woocommerce-product-slider-pro/">Upgrade to the WooCommerce Product Slider Pro</a></li>
-</ul>
-
-
-<h3>Stunning Features</h3>
+**Stunning Features**
 
 <ul>
 	<li>Create eye catching WooCommerce product slider</li>
@@ -42,7 +39,7 @@ WooCommerce Product Slider is an amazing product slider to slide your WooCommerc
 </ul>
 
 
-<h3>Pro Version Advanced Features & Benefits</h3>
+**Pro Version Advanced Features & Benefits**
 
 <ul>
 	<li>Advanced easy shortcode Generator</li>
@@ -79,14 +76,6 @@ WooCommerce Product Slider is an amazing product slider to slide your WooCommerc
 
 
 <p><a href="http://shapedplugin.com/plugin/woocommerce-product-slider-pro/">Upgrade to the Pro Version Now! »</a></p>
-
-
-
-<h3>Video Tutorial for WooCommerce Product Slider Pro</h3>
-
-https://www.youtube.com/watch?v=WBYxYFvbzs0
-
-
 
 
 == Installation ==
@@ -134,3 +123,5 @@ Call shortcode to your php template file using
 = 1.2 =
 * Add custom widget.
 
+= 1.3 =
+* Fixed warning.

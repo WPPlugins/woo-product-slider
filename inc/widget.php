@@ -1,15 +1,16 @@
 <?php
 // Woo Product Slider Pro Widget
 
-add_action( 'widgets_init', 'woo_product_slider_free_widget' );
-
 function woo_product_slider_free_widget() {
 	register_widget( 'woo_product_slider_free_widget_content' );
 }
+add_action( 'widgets_init', 'woo_product_slider_free_widget' );
+
 
 class woo_product_slider_free_widget_content extends WP_Widget {
 
-	function woo_product_slider_free_widget_content() {
+
+	public function __construct() {
 		parent::__construct( 'woo_product_slider_free_widget_content', __( 'Woo Product Slider', 'woo_product_slider' ),
 			array(
 				'description' => __( 'This widget is to display latest / recent products.', 'woo_product_slider' )
@@ -227,5 +228,3 @@ class woo_product_slider_free_widget_content extends WP_Widget {
 		<?php
 	}
 }
-
-

@@ -1,6 +1,6 @@
 <?php
 
-// woocommerce product slider shortcode
+// WooCommerce product slider shortcode
 function woo_product_slider_free_shortcode( $atts ) {
 	extract( shortcode_atts( array(
 		'id'            => '01',

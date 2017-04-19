@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 if (!function_exists('sp_wps_scripts_style')) {
 	function sp_wps_scripts_style(){
 		// CSS Files
-		wp_enqueue_style('owl-carousel-css', SP_WPS_URL . 'assets/css/owl.carousel.css', array(), NULL);
+		wp_enqueue_style('owl-carousel', SP_WPS_URL . 'assets/css/owl.carousel.css', array(), NULL);
 		wp_enqueue_style('wps-style', SP_WPS_URL . 'assets/css/style.css');
 
 		//JS Files
@@ -17,10 +17,8 @@ if (!function_exists('sp_wps_scripts_style')) {
 
 
 // Load WP Color Picker
-add_action( 'load-widgets.php', 'wpsf_widget_color_picker' );
-
 function wpsf_widget_color_picker() {
 	wp_enqueue_style( 'wp-color-picker' );
 	wp_enqueue_script( 'wp-color-picker' );
 }
-
+add_action( 'load-widgets.php', 'wpsf_widget_color_picker' );
