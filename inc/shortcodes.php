@@ -22,31 +22,53 @@ function woo_product_slider_free_shortcode( $atts ) {
 	$outline = '';
 
 	$outline .= '<style>
-div#sp-woo-product-slider-free' . $id . '.wpsf-product-section .owl-controls .owl-buttons .owl-prev:hover,
-div#sp-woo-product-slider-free' . $id . '.wpsf-product-section .owl-controls .owl-buttons .owl-next:hover,
+div#sp-woo-product-slider-free' . $id . '.wpsf-product-section .slick-arrow:hover,
 div.wpsf-slider-section .wpsf-cart-button a:hover,
-div#sp-woo-product-slider-free' . $id . '.wpsf-product-section .owl-controls .owl-page span{background-color: ' . $color . '; border-color: ' . $color . '; color: #fff; }
+div#sp-woo-product-slider-free' . $id . '.wpsf-product-section ul.slick-dots li button{background-color: ' . $color . '; border-color: ' . $color . '; color: #fff; }
 
 div.wpsf-slider-section .wpsf-product-title a:hover{
 	color: ' . $color . ';
 }
 </style>';
 
-	$outline .= '
-    <script type="text/javascript">
-    jQuery(document).ready(function() {
-		jQuery("#sp-woo-product-slider-free' . $id . '").owlCarousel({
-			items: '. $items .',
-			navigation: ' . $nav . ',
-			navigationText: ["<",">"],
-			autoHeight: false,
-			autoPlay: ' . $auto_play . ',
-			pagination: ' . $pagination . ',
-			stopOnHover: ' . $stop_on_hover . ',
-		});
 
-    });
-    </script>';
+	$outline .= '
+	    <script type="text/javascript">
+	            jQuery(document).ready(function() {
+				jQuery("#sp-woo-product-slider-free' . $id . '").slick({
+			        infinite: true,
+			        dots: ' . $pagination . ',
+			        pauseOnHover: ' . $stop_on_hover . ',
+			        slidesToShow: ' . $items . ',
+			        slidesToScroll: 1,
+			        autoplay: ' . $auto_play . ',
+		            arrows: ' . $nav . ',
+		            prevArrow: "<div class=\'slick-prev\'><i class=\'fa fa-angle-left\'></i></div>",
+	                nextArrow: "<div class=\'slick-next\'><i class=\'fa fa-angle-right\'></i></div>",
+		            responsive: [
+						    {
+						      breakpoint: 1000,
+						      settings: {
+						        slidesToShow: 3
+						      }
+						    },
+						    {
+						      breakpoint: 700,
+						      settings: {
+						        slidesToShow: 2
+						      }
+						    },
+						    {
+						      breakpoint: 460,
+						      settings: {
+						        slidesToShow: 1
+						      }
+						    }
+						  ]
+		        });
+
+		    });
+	    </script>';
 
 	$outline .= '<div class="wpsf-slider-section">';
 	$outline .= '<h2 class="wpsf-section-title">' . $title . '</h2>';

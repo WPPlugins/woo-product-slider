@@ -1,11 +1,11 @@
 <?php
 /*
 Plugin Name: WooCommerce Product Slider
-Description: This plugin will enable WooCommerce Product Slider in your WordPress site.
+Description: WooCommerce Product Slider allows you to display responsive product sliders on your website.
 Plugin URI: http://shapedplugin.com/plugin/woocommerce-product-slider-pro
 Author: ShapedPlugin
 Author URI: http://shapedplugin.com
-Version: 1.3
+Version: 1.3.1
 */
 
 
@@ -84,10 +84,10 @@ if ( is_admin() ) : // Load only if we are viewing an admin page
 					box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
 				}
 			</style>
-			<h1>Welcome to Woo Product Slider 1.2</h1>
+			<h1>Welcome to Woo Product Slider</h1>
 
 			<div class="about-text">Thank you for using our WooCommerce Product Slider free plugin.</div>
-			<div class="wpsf-badge">Version 1.2</div>
+			<div class="wpsf-badge"></div>
 
 			<hr>
 
@@ -182,7 +182,6 @@ if ( is_admin() ) : // Load only if we are viewing an admin page
 
 		<?php
 	}
-
 
 endif;  // EndIf is_admin()
 

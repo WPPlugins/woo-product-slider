@@ -14,6 +14,10 @@ div.wpsf-slider-section .wpsf-product{
     text-align: center;
 }
 
+div.wpsf-slider-section .wpsf-product:focus{
+    outline: none;
+}
+
 div.wpsf-slider-section img.wpsf-product-img{
     border-radius: 0;
     box-shadow: 0 0 0 0;
@@ -83,55 +87,61 @@ div.wpsf-slider-section .wpsf-cart-button .amount{
     display: none !important;
 }
 
-div.wpsf-slider-section .wpsf-product-section .owl-controls .owl-buttons{
-    position: absolute;
-    top: -54px;
-    right: -2px;
-    -webkit-transition: all 0.3s ease;
-    -moz-transition: all 0.3s ease;
-    transition: all 0.3s ease;
-}
-
-div.wpsf-slider-section .wpsf-product-section .owl-controls .owl-buttons div{
-    -webkit-border-radius: 0;
-    -moz-border-radius: 0;
-    border-radius: 0;
-    margin: 2px;
-    border: 1px solid #666;
-    background-color: transparent;
-    color: #000;
-    -webkit-transition: all 0.3s ease;
-    -moz-transition: all 0.3s ease;
-    transition: all 0.3s ease;
-    display: inline-block;
-    width: 26px;
-    height: 25px;
+/* Dots */
+div.wpsf-slider-section .wpsf-product-section ul.slick-dots{
+    list-style: none;
+    padding: 0;
+    margin: 0;
     text-align: center;
-    line-height: 25px;
+    margin-top: 20px;
 }
-
-div.wpsf-slider-section .wpsf-product-section .owl-controls .owl-page {
-    display: inline-block;
-    zoom: 1;
+div.wpsf-slider-section .wpsf-product-section ul.slick-dots li{
+    display: inline;
 }
-
-div.wpsf-slider-section .wpsf-product-section .owl-controls .owl-page span {
-    background-color: #e74c3c;
-    margin: 3px;
+div.wpsf-slider-section .wpsf-product-section ul.slick-dots li button{
+    border: 0 solid;
+    overflow: hidden;
     width: 10px;
     height: 10px;
-    opacity: .7;
-    display: inline-block;
     border-radius: 50%;
+    text-indent: -999px;
+    background-color: #e74c3c;
+    margin: 3px;
+    opacity: .7;
 }
-
-div.wpsf-slider-section .wpsf-product-section .owl-controls .owl-page.active span{
+div.wpsf-slider-section .wpsf-product-section ul.slick-dots li button:focus{
+    outline: none;
+}
+div.wpsf-slider-section .wpsf-product-section ul.slick-dots li.slick-active button{
     opacity: 1;
 }
 
-div.wpsf-slider-section .wpsf-product-section .owl-controls{
-    margin-top: 20px;
+/* Nav */
+div.wpsf-slider-section .wpsf-product-section .slick-arrow {
+    position: absolute;
+    z-index: 999;
+    background-color: transparent;
+    width: 28px;
+    height: 28px;
     text-align: center;
+    border: 1px solid #666666;
+    cursor: pointer;
+    color: #000000;
+    font-size: 18px;
+    line-height: 24px;
+    -webkit-transition: all .3s;
+    -moz-transition: all .3s;
+    -ms-transition: all .3s;
+    -o-transition: all .3s;
+    transition: all .3s;
+}
+div.wpsf-slider-section .wpsf-product-section .slick-prev {
+    top: -45px;
+    right: 35px;
+}
+div.wpsf-slider-section .wpsf-product-section .slick-next {
+    top: -45px;
+    right: 0;
 }
 
 div.wpsf-slider-section .wpsf-product-section h2.sp-not-found-any-product-f{

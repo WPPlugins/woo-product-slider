@@ -1,6 +1,5 @@
 <?php
 // Woo Product Slider Pro Widget
-
 function woo_product_slider_free_widget() {
 	register_widget( 'woo_product_slider_free_widget_content' );
 }
@@ -9,7 +8,6 @@ add_action( 'widgets_init', 'woo_product_slider_free_widget' );
 
 class woo_product_slider_free_widget_content extends WP_Widget {
 
-
 	public function __construct() {
 		parent::__construct( 'woo_product_slider_free_widget_content', __( 'Woo Product Slider', 'woo_product_slider' ),
 			array(
@@ -17,7 +15,6 @@ class woo_product_slider_free_widget_content extends WP_Widget {
 			)
 		);
 	}
-
 
 	/*-------------------------------------------------------
 	 *				Front-end display of widget
