@@ -11,6 +11,7 @@ function woo_product_slider_free_shortcode( $atts ) {
 		'auto_play'     => 'true',
 		'items'         => '4',
 		'stop_on_hover' => 'true',
+		'rating'        => 'true',
 	), $atts, 'woo-product-slider' ) );
 
 
@@ -92,12 +93,19 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 				$outline .= '<div class="wpsf-product-price">' . $price_html . '</div>';
 			};
 
+			if ( class_exists( 'WooCommerce' ) && $rating == 'true' ) {
+				$average = $product->get_average_rating();
+				if ( $average > 0 ) {
+					$outline .= '<div class="star-rating" title="' . esc_html__( 'Rated', 'woo-product-slider' ) . ' ' . $average . '' . esc_html__( ' out of 5', 'woo-product-slider' ) . '"><span style="width:' . ( ( $average / 5 ) * 100 ) . '%"><strong itemprop="ratingValue" class="rating">' . $average . '</strong> ' . esc_html__( 'out of 5', 'woo-product-slider' ) . '</span></div>';
+				}
+			}
+
 			$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '"]' ) . '</div>';
 			$outline .= '</div>';
 
 		endwhile;
 	} else {
-		$outline .= '<h2 class="sp-not-found-any-product-f">' . __( 'Not found any product', 'woo_product_slider' ) . '</h2>';
+		$outline .= '<h2 class="sp-not-found-any-product-f">' . __( 'Not found any product', 'woo-product-slider' ) . '</h2>';
 	}
 	$outline .= '</div>';
 	$outline .= '</div>';

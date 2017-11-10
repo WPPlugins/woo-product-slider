@@ -1,9 +1,9 @@
 === WooCommerce Product Slider ===
-Contributors: rubel_miah, shapedplugin
+Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider
 Requires at least: 4.3
-Tested up to: 4.8
+Tested up to: 4.8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,13 @@ WooCommerce Product Slider is an amazing product slider to slide your WooCommerc
 [Live Demo](http://shapedplugin.com/demo/woocommerce-product-slider-pro/) | [Upgrade to Pro Version!](http://shapedplugin.com/plugin/woocommerce-product-slider-pro/) | [Documentation](https://shapedplugin.com/docs/docs/woocommerce-product-slider-pro/) | [Support](https://shapedplugin.com/support/)
 
 It has extremely easy-to-use Shortcode Generator back-end interface that can help you to build modern and versatile product slider or carousel that cannot miss in a professional shop.
+
+https://www.youtube.com/watch?v=MRjt3gzBHZw
+
+Simply insert the following shortcode into the post/page to display the slider:
+`
+[woo-product-slider]
+`
 
 
 **Plugin Features**
@@ -134,28 +141,114 @@ Want more features? Upgrade to <a href="http://shapedplugin.com/plugin/woocommer
 * Free Lifetime updates.
 * 100% money back guarantee.
 
+
+https://www.youtube.com/watch?v=flyRCb5lTcI&feature=youtu.be
+
+
 >If you like this plugin, please give us <a href="https://wordpress.org/support/plugin/woo-product-slider/reviews/#new-post">5 Star</a> to encourage for future improvement. As far as we are concerned, this is the next feature we want to include, if you have any suggestions or ideas, please <a href="https://shapedplugin.com/contact-us/">let us know</a>. Stand out from the CROWD. <a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/">Click here to purchase</a> the best premium WooCommerce Product Slider plugin now! We can guarantee you that you will never be unhappy using the PRO plugin and support.
+
+https://www.youtube.com/watch?v=JkKLGSMrzUs
+
+https://www.youtube.com/watch?v=v8JOZqO82b8
+
+https://www.youtube.com/watch?v=8q3mEHcT3zY
 
 
 
 == Installation ==
 
-Installing this plugin as regular WordPress plugin.
+= MINIMUM REQUIREMENTS =
 
-After install, you are ready to use Product Slider in your post, page, widget or anywhere you like. How to create Product Slider? lets see.
+* PHP 5.6 or later
+* MySQL 5.6 or later
+* WordPress 4.3 or later
+
+**This section describes how to install the plugin and get it working**
+
+= AUTOMATIC INSTALLATION (EASIEST WAY) =
+
+To do an automatic install of WooCommerce Product Slider, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+In the search field type "WooCommerce Product Slider" by ShapedPlugin. Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
+
+= MANUAL INSTALLATION =
+
+**Uploading in WordPress Dashboard**
+
+* Download woo-product-slider.zip
+* Navigate to the ‘Add New’ in the plugins dashboard
+* Navigate to the ‘Upload’ area
+* Select woo-product-slider.zip from your computer
+* Click ‘Install Now’
+* Activate the plugin in the Plugin dashboard
+
+**Using FTP**
+
+* Download woo-product-slider.zip
+* Extract the woo-product-slider directory to your computer
+* Upload the woo-product-slider directory to the /wp-content/plugins/ directory
+* Activate the plugin in the Plugin dashboard
+
+The WordPress codex contains <a href="https://codex.wordpress.org/Managing_Plugins#Manual_Plugin_Installation">instructions</a> on how to install a WordPress plugin.
 
 
-1. Upload the folder woo-product-slider to "/wp-content/plugins/" '
-2. Activate the plugin through the "Plugins" menu in WordPress .
-3. Call shortcode to your WordPress editor directly, by using 
+
+
+== Frequently Asked Questions ==
+
+= When can I use this plugin? =
+
+You can use this plugin only when you have installed the WooCommerce plugin.
+
+= What is the Shortcode for this plugin? =
+
+Default shortcode is [woo-product-slider]
+
+Simply insert the following shortcode into the post/page to display the product slider:
+
 `
-[woo-product-slider id="01" title="Latest Product"]
+[woo-product-slider]
 `
 Call shortcode to your php template file using 
 `
-<?php  echo do_shortcode('[woo-product-slider id="01" title="Latest Product"]'); ?>
+<?php  echo do_shortcode('[woo-product-slider]'); ?>
 `
 
+This shortcode accepts the following shortcode attributes.
+`
+id            = use any number,
+title         = use slider section title,
+color         = #e74c3c,
+pagination    = true/false,
+nav           = true/false,
+auto_play     = true/false,
+items         = use any number’,
+stop_on_hover = true/false,
+rating        = true/false,
+`
+
+= Is the plugin compatible with all WordPress themes? =
+
+WooCommerce Product Slider works with any theme if themes are developed according to WordPress standard and WooCommerce guidelines.
+
+
+= How can I get support if the plugin is not working? =
+
+If you face any problem with our plugin or something is not working as it should, first follow the preliminary steps:
+Test the plugin with a WordPress default theme, to be sure that the error is not caused by the theme you are currently using.
+Deactivate all plugins you are using and check if the problem is still occurring.
+Ensure that your plugin version, your theme version and your WordPress and WooCommerce version (if required) are updated and that the problem you are experiencing has not already been solved in a later plugin update.
+If none of the previous listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and WooCommerce versions you are using and any other information that might help us solve your problem as quickly as possible.
+
+PRO version users <a href="https://shapedplugin.com/support/">Support Forum</a> and Free or Lite Version <a href="https://wordpress.org/support/plugin/woo-product-slider">Support Forum</a>.
+
+
+= How to Upgrade to PRO version? =
+Go to <a href="http://shapedplugin.com/plugin/woocommerce-product-slider-pro/">PRO Version</a> page.
+
+= Do you want to encourage for future improvement? =
+Please give us <a href="https://wordpress.org/support/plugin/woo-product-slider/reviews/?filter=5#new-post">5 Star</a> rating the plugin. 
+
+Thanks!
 
 
 
@@ -172,6 +265,11 @@ Call shortcode to your php template file using
 
 
 == Changelog ==
+
+= 1.4 =
+* Added star rating option.
+* Sume CSS tweakings.
+
 
 = 1.3.1 =
 * Added loop option.
