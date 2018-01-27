@@ -19,7 +19,7 @@
 						}
 					],
 					onsubmit: function( e ) {
-						editor.insertContent( '[woo-product-slider id="' + e.data.listboxName + '"]');
+						editor.insertContent( '[woo_product_slider id="' + e.data.listboxName + '"]');
 					}
 				});
 			}

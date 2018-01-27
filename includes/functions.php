@@ -76,16 +76,16 @@ class SP_Woo_Product_Slider_Functions {
 		?>
 		<div class="wrap about-wrap sp-wps-help">
 			<h1><?php _e( 'Welcome to WooCommerce Product Slider!', 'woo-product-slider' ); ?></h1>
-			<p class="about-text"><?php _e( 'Thank you for installing WooCommerce Product Slider! You\'re now running the most popular WooCommerce Product Slider plugin.', 'woo-product-slider' ); ?></p>
+			<p class="about-text"><?php _e( 'Thank you for installing WooCommerce Product Slider! You\'re now running the most popular WooCommerce Product Slider plugin. This video will help you get started with the plugin.', 'woo-product-slider' ); ?></p>
 			<div class="wp-badge"></div>
 
 			<hr>
 
-<!--			<div class="headline-feature feature-video">-->
-<!--				<iframe width="560" height="315" src="" frameborder="0" allowfullscreen></iframe>-->
-<!--			</div>-->
-<!---->
-<!--			<hr>-->
+			<div class="headline-feature feature-video">
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/CE0VJoJhAjw" frameborder="0" allowfullscreen></iframe>
+			</div>
+
+			<hr>
 
 			<div class="feature-section three-col">
 				<div class="col">
@@ -161,13 +161,12 @@ class SP_Woo_Product_Slider_Functions {
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Upsells & Cross-Sells</h3>
 							<p>Upsells are products that you recommend instead of the currently viewed product.
-
-                                They are typically products that are more profitable or better quality or more expensive. Depending on your theme template, these products display on the single product page underneath the product’s description.
-                                <br>
-                                <br>
-                                Cross-sells are products that you promote in the cart, based on the current product.
-
-                                They are typically complementary items. For example, if you are selling a laptop, cross-sells might be a protective case or stickers or a special adapter.
+							<br>
+							<br>
+							Cross-sells are products that you promote in the cart, based on the current product. 
+							<br>
+							<br>
+							With this premium plugin, You can display Upsells & Cross-Sells slider easily and increase conversion and purchases of your shop or website.
                             </p>
 						</div>
 					</div>

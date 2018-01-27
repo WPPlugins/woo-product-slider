@@ -22,6 +22,7 @@ div.wps-slider-section .wps-product-section {
 }
 
 div.wps-slider-section .wpsf-product {
+    margin: 3px;
     margin-left: 15px;
     text-align: center;
 }
@@ -34,7 +35,6 @@ div.wps-slider-section img.wpsf-product-img {
     border-radius: 0;
     box-shadow: 0 0 0 0;
     border: 1px solid #dddddd !important;
-    margin-left: -1px;
 }
 
 div.wps-slider-section .wpsf-product-title {
@@ -46,6 +46,7 @@ div.wps-slider-section .wpsf-product-title a {
     font-size: 15px;
     font-weight: 600;
     line-height: 20px;
+    border: 0;
     text-decoration: none;
     -webkit-box-shadow: 0 0 0 0;
     -moz-box-shadow: 0 0 0 0;
@@ -199,19 +200,19 @@ div.wps-slider-section .wps-product-section .star-rating span {
 }
 
 div.wps-slider-section .wps-product-section .star-rating:before {
-    content: "\f005\f005\f005\f005\f005";
+    content: '\e80c\e80c\e80c\e80c\e80c';
     position: absolute;
     color: #C8C8C8;
-    font-family: FontAwesome;
+    font-family: "spfont";
     left: 0;
     letter-spacing: 1px;
 }
 
 div.wps-slider-section .wps-product-section .star-rating span:before {
-    content: "\f005\f005\f005\f005\f005";
+    content: '\e80c\e80c\e80c\e80c\e80c';
     position: absolute;
     color: #F4C100;
-    font-family: FontAwesome;
+    font-family: "spfont";
     top: 0;
     left: 0;
     letter-spacing: 1px;

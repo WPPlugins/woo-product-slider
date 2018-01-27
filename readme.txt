@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider, upsells, cross-sells, related products, related products slider
 Requires at least: 4.3
-Tested up to: 4.8.3
+Tested up to: 4.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,6 +12,8 @@ WooCommerce Product Slider is an amazing product slider to slide your WooCommerc
 == Description ==
 
 [__Live Demo__](https://shapedplugin.com/demo/woocommerce-product-slider-pro/) | [__Documentation__](https://shapedplugin.com/docs/woocommerce-product-slider/)
+
+https://www.youtube.com/watch?v=CE0VJoJhAjw
 
 WooCommerce Product Slider is an amazing product slider to slide your WooCommerce Products in a tidy and professional way. It allows you to create easily attractive product carousel slider on your site or shop and increase conversion & sales. You can display product slider in pages, posts, custom template and even widget. It comes with built-in intuitive Shortcode Generator to easily control the look and function of the product slider.
 
@@ -90,6 +92,7 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 * Special product category carousel slider.
 * Hide Out of Stock Products.
 * Hide free Products.
+* Display On Sale, Best Selling, Featured, Most Viewed, Recently Viewed, Top Rated, Free Products from Specific Category.
 * Show/hide product slider title.
 * Show/hide product image.
 * Set a default or custom placeholder image.
@@ -105,6 +108,7 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 * Lightbox functionality for product images.
 * Show/hide product category.
 * Show/hide product name.
+* Product name word limit options.
 * Product name & hover color change option.
 * Product name upper-case and normal or lower-case option.
 * Show/hide price for products in the slider.
@@ -157,11 +161,10 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 
 * 24/7 Dedicated Support.
 * Extensive Online docs &amp; Tutorials.
-* Free Lifetime updates.
 * 100% money back guarantee.
 
 
-https://www.youtube.com/watch?v=flyRCb5lTcI&feature=youtu.be
+https://www.youtube.com/watch?v=aC6_IUW9VMg
 
 
 >If you like this plugin, please give us <a href="https://wordpress.org/support/plugin/woo-product-slider/reviews/#new-post">5 Star</a> to encourage for future improvement. As far as we are concerned, this is the next feature we want to include, if you have any suggestions or ideas, please <a href="https://shapedplugin.com/contact-us/">let us know</a>. Stand out from the CROWD. <a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/">Click here to purchase</a> the best premium WooCommerce Product Slider plugin now! We can guarantee you that you will never be unhappy using the PRO plugin and support.
@@ -264,6 +267,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1, November 14, 2017 =
+* Fix: Rating star font missing.
 
 = 2.0, November 10, 2017 =
 * Added shortcode generator.

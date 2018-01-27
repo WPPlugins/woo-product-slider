@@ -3,7 +3,7 @@
  * Plugin Name:     WooCommerce Product Slider
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
  * Description:     WooCommerce Product Slider allows you to display responsive product sliders on your website.
- * Version:         2.0
+ * Version:         2.1
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPL-2.0+
@@ -108,7 +108,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		function init_actions() {
 			add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
 			add_action( 'manage_sp_wps_shortcodes_posts_custom_column', array( $this, 'add_shortcode_form' ), 10, 2 );
-			//add_action( 'activated_plugin', array( $this, 'redirect_help_page' ));
+			add_action( 'activated_plugin', array( $this, 'redirect_help_page' ));
 			if ( !in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
 				add_action( 'admin_notices', array( $this, 'error_admin_notice' ));
 			}
@@ -283,11 +283,11 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 * Redirect after active
 		 * @param $plugin
 		 */
-//		function redirect_help_page( $plugin ) {
-//			if ( $plugin == SP_WPS_BASENAME ) {
-//				exit( wp_redirect( admin_url( 'edit.php?post_type=sp_wps_shortcodes&page=wps_help' ) ) );
-//			}
-//		}
+		function redirect_help_page( $plugin ) {
+			if ( $plugin == SP_WPS_BASENAME ) {
+				exit( wp_redirect( admin_url( 'edit.php?post_type=sp_wps_shortcodes&page=wps_help' ) ) );
+			}
+		}
 
 		/**
 		 * WooCommerce not installed error message

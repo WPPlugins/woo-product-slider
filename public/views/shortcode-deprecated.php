@@ -113,7 +113,10 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 	    </script>';
 
 			$outline .= '<div class="wpsf-slider-section">';
-			$outline .= '<h2 class="wpsf-section-title">' . $title . '</h2>';
+			if($title !== ""){
+				$outline .= '<h2 class="wpsf-section-title">' . $title . '</h2>';
+			}
+
 			$outline .= '<div id="sp-woo-product-slider-free' . $id . '" class="wpsf-product-section">';
 
 			if ( $que->have_posts() ) {
