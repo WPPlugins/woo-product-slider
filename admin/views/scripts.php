@@ -42,8 +42,8 @@ class SP_WPS_Admin_Scripts {
 		if ( 'sp_wps_shortcodes' === get_current_screen()->id ) {
 			//CSS Files
 			wp_enqueue_style( 'wp-color-picker' );
-			wp_enqueue_style( 'sp-wps-admin-meta-style', SP_WPS_URL . 'admin/assets/css/admin-meta.css', false, SP_WPS_VERSION );
-			wp_enqueue_style( 'chosen-style', SP_WPS_URL . 'admin/assets/css/chosen.css', false, SP_WPS_VERSION );
+			wp_enqueue_style( 'sp-wps-admin-meta-style', SP_WPS_URL . 'admin/assets/css/admin-meta.css', array(), SP_WPS_VERSION );
+			wp_enqueue_style( 'chosen-style', SP_WPS_URL . 'admin/assets/css/chosen.css', array(), SP_WPS_VERSION );
 			wp_enqueue_style( 'sp-wps-google-font', 'https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700,800' );
 
 			//JS Files
@@ -53,8 +53,8 @@ class SP_WPS_Admin_Scripts {
 
 		}
 
-		wp_enqueue_style( 'sp-wps-admin-style', SP_WPS_URL . 'admin/assets/css/admin.css', false, SP_WPS_VERSION );
-		wp_enqueue_style( 'sp-wps-font', SP_WPS_URL . 'public/assets/css/spfont.css', false, SP_WPS_VERSION );
+		wp_enqueue_style( 'sp-wps-admin-style', SP_WPS_URL . 'admin/assets/css/admin.css', array(), SP_WPS_VERSION );
+		wp_enqueue_style( 'sp-wps-font', SP_WPS_URL . 'public/assets/css/spfont.css', array(), SP_WPS_VERSION );
 
 		wp_enqueue_script( 'jquery-masonry', array( 'jquery' ), SP_WPS_VERSION, false );
 		wp_enqueue_script( 'sp-wps-admin', SP_WPS_URL . 'admin/assets/js/admin.js', array( 'jquery' ), SP_WPS_VERSION, false );

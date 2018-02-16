@@ -231,7 +231,7 @@ class SP_WPS_ShortCode {
 						}
 					}
 					if ( $wps_add_to_cart == 'true' ) {
-						$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '"]' ) . '</div>';
+						$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '" show_price="false"]' ) . '</div>';
 					}
 					$outline .= '</div>';
 
@@ -281,7 +281,7 @@ class SP_WPS_ShortCode {
 						}
 					}
 					if ( $wps_add_to_cart == 'true' ) {
-						$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '"]' ) . '</div>';
+						$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '" show_price="false"]' ) . '</div>';
 					}
 					$outline .= '</div>';//sp-wps-product-details-inner
 					$outline .= '</div>';//sp-wps-product-details
@@ -333,7 +333,7 @@ class SP_WPS_ShortCode {
 						}
 					}
 					if ( $wps_add_to_cart == 'true' ) {
-						$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '"]' ) . '</div>';
+						$outline .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '" show_price="false"]' ) . '</div>';
 					}
 					$outline .= '</div>';//sp-wps-product-details-inner
 					$outline .= '</div>';//sp-wps-product-details

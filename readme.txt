@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider, upsells, cross-sells, related products, related products slider
 Requires at least: 4.3
-Tested up to: 4.9
+Tested up to: 4.9.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -268,6 +268,10 @@ Thanks!
 
 == Changelog ==
 
+= 2.1.1, January 27, 2018 =
+* Fix: Add to cart button price.
+* Fix: Style loding issue.
+
 = 2.1, November 14, 2017 =
 * Fix: Rating star font missing.
 
@@ -286,7 +290,6 @@ Thanks!
 * Show/hide option for product name, price, add to cart button, slider title.
 * Custom color change option for navigation, pagination, product name, price, add to cart button, slider title.
 * Added a new intuitive admin dashboard.
-
 
 = 1.4 =
 * Added star rating option.

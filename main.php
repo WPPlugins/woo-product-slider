@@ -3,7 +3,7 @@
  * Plugin Name:     WooCommerce Product Slider
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
  * Description:     WooCommerce Product Slider allows you to display responsive product sliders on your website.
- * Version:         2.1
+ * Version:         2.1.1
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPL-2.0+
@@ -30,7 +30,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.0';
+		public $version = '2.1.1';
 
 		/**
 		 * @var SP_WPS_MetaBox $metabox
