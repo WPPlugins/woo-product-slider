@@ -149,7 +149,7 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 
 				endwhile;
 			} else {
-				$outline .= '<h2 class="sp-not-found-any-product-f">' . __( 'Not found any product', 'woo-product-slider' ) . '</h2>';
+				$outline .= '<h2 class="sp-not-found-any-product-f">' . __( 'No products found', 'woo-product-slider' ) . '</h2>';
 			}
 			$outline .= '</div>';
 			$outline .= '</div>';

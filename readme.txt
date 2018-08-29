@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider, upsells, cross-sells, related products, related products slider
 Requires at least: 4.3
-Tested up to: 4.9.2
+Tested up to: 4.9.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,16 +164,39 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 * 100% money back guarantee.
 
 
-https://www.youtube.com/watch?v=aC6_IUW9VMg
+https://www.youtube.com/watch?v=N26gMvfeGiw
 
 
 >If you like this plugin, please give us <a href="https://wordpress.org/support/plugin/woo-product-slider/reviews/#new-post">5 Star</a> to encourage for future improvement. As far as we are concerned, this is the next feature we want to include, if you have any suggestions or ideas, please <a href="https://shapedplugin.com/contact-us/">let us know</a>. Stand out from the CROWD. <a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/">Click here to purchase</a> the best premium WooCommerce Product Slider plugin now! We can guarantee you that you will never be unhappy using the PRO plugin and support.
 
-https://www.youtube.com/watch?v=JkKLGSMrzUs
+=== How to Show WooCommerce Specific Products ===
+[youtube https://www.youtube.com/watch?v=YEvybs3r-mk]
 
-https://www.youtube.com/watch?v=v8JOZqO82b8
+=== How to Show WooCommerce Best Selling, Top Rated, Most Viewed, Recently Viewed Products ===
+[youtube https://www.youtube.com/watch?v=7Fj-mqctKVE]
 
-https://www.youtube.com/watch?v=8q3mEHcT3zY
+=== How to Show WooCommerce Upsells Products ===
+[youtube https://www.youtube.com/watch?v=o12iVMMN8QM]
+
+=== How to Show WooCommerce Related Products Slider ===
+[youtube https://www.youtube.com/watch?v=TvhEPEycHjg]
+
+=== How to Show WooCommerce Category Slider ===
+[youtube https://www.youtube.com/watch?v=ezuR_dSfBys]
+
+=== How to Add Image in Category Slider ===
+[youtube https://www.youtube.com/watch?v=13G4Lnzh4jA]
+
+=== How to Show Google Fonts ===
+[youtube https://www.youtube.com/watch?v=JKgA_kC3-Zs]
+
+=== How to Show Ticker Mode Slider ===
+[youtube https://www.youtube.com/watch?v=mIi4vq3Uhk4]
+
+=== How to Activate License ===
+[youtube https://www.youtube.com/watch?v=LzJX6qqUhik]
+
+
 
 
 
@@ -267,6 +290,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.2, February 16, 2018 =
+* Fix: WooCommerce 3.3.1 support.
 
 = 2.1.1, January 27, 2018 =
 * Fix: Add to cart button price.
