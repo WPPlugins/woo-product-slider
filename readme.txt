@@ -3,11 +3,11 @@ Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider, upsells, cross-sells, related products, related products slider
 Requires at least: 4.3
-Tested up to: 4.9.4
+Tested up to: 4.9.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce Product Slider is an amazing product slider to slide your WooCommerce Products in a tidy and professional way.
+Slide your WooCommerce Products in a tidy and professional slider or carousel with an easy Shortcode Generator. Customizable and No coding required!
 
 == Description ==
 
@@ -15,22 +15,33 @@ WooCommerce Product Slider is an amazing product slider to slide your WooCommerc
 
 https://www.youtube.com/watch?v=CE0VJoJhAjw
 
-WooCommerce Product Slider is an amazing product slider to slide your WooCommerce Products in a tidy and professional way. It allows you to create easily attractive product carousel slider on your site or shop and increase conversion & sales. You can display product slider in pages, posts, custom template and even widget. It comes with built-in intuitive Shortcode Generator to easily control the look and function of the product slider.
 
-It has extremely user-friendly Shortcode Generator back-end interface that can help you to build modern and versatile product carousel slider that can not be missed in a professional site or shop.
+= Overview =
+
+**WooCommerce Product Slider** is the best product slider carousel plugin to slide your WooCommerce Products in a tidy and professional way. It allows you to create easily attractive product slider carousel on your site or shop and increase conversions & sales. You can display product slider in pages, posts, custom template, and even widget. It comes with built-in intuitive Shortcode Generator to easily control the look and function of the product slider.
+
+It has an extremely user-friendly Shortcode Generator back-end interface that can help you to build a modern and versatile product slider carousel that cannot be missed in a professional site or shop.
 
 
-**Features**
+= Why WooCommerce Product Slider? =
+
+Product Sliders are able to make your shop or site show a large number of products in a tidy and professional way keeping your site fast. And it makes your site look much more professional, clean and sharp in your potential customers' eyes.
+
+A product slider is one of the best ways to highlight specific products and, if you are able to put in strategic spots, it will definitely allow you to increase conversions and purchases in your shop. 
+
+
+= Key Features Comes with this Plugin =
 
 * Responsive and mobile friendly.
-* Lightweight, fast & powerful.
+* Beautiful, Lightweight, and Powerful.
 * Shortcode Generator.
-* 3 Ready Theme Styles.
+* 3 Pre-designed Ready Themes.
 * AutoPlay on/off.
 * Control AutoPlay speed.
 * Stop on hover slider.
 * Infinite loop for the slider.
 * Set a maximum number of products to show to the slider.
+* Multiple product sliders (supports more than one slider per page).
 * Show/hide Product name.
 * Change Product name font size, color, and hover color.
 * Show/hide Product price.
@@ -43,35 +54,39 @@ It has extremely user-friendly Shortcode Generator back-end interface that can h
 * Show/hide a title for the slider.
 * Set slider title font size, & color.
 * Unlimited color (with color pickers) and Styling options.
-* Multiple product sliders (supports more than one slider per page).
 * Control number of product columns in different devices.
-* Product order & order by.
+* Product order & order by. 
 * Insert the generated shortcode with TinyMCE button.
 * Touch swipe supported (on/off).
 * Mouse Draggable on/off.
 * Easy to customize and stylize.
-* Extremely user-friendly settings panel for coders and non-coders alike.
+* Extremely easy and intuitive admin UI to stylize in your own way.
 * Unique settings for every slider.
 * RTL Supported.
 * Translation Ready.
-* Compatible with any theme.
+* Compatible with any theme and WooCommerce plugins.
 * SEO friendly & optimized for speed.
 * Support all modern browsers: Firefox, Chrome, IE, Safari etc.
-* 24/7 Free Support Forum.
 * And much more options.
 
 
-**WooCommerce Product Slider PRO**
+= FOR FAST SUPPORT, FEATURE REQUEST, AND BUG REPORTING =
 
-Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin/woocommerce-product-slider-pro/) to get access to the following tons of useful and amazing features. Check it out now!
+>Join Our [Facebook Group](https://www.facebook.com/groups/ShapedPlugin/) or Ask us at [Support Forum](https://wordpress.org/support/plugin/woo-product-slider).
 
 
-**PRO Features Include**
+= WOOCOMMERCE PRODUCT SLIDER PRO =
+
+**[WooCommerce Product Slider Pro](https://shapedplugin.com/plugin/woocommerce-product-slider-pro/)** vastly improves your styling & functional experience and lets you build beautiful WooCommerce product slider carousels fast how and wherever you want without coding skills. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
+
+
+= PRO FEATURES INCLUDES =
 
 * Advanced Shortcode Generator.
-* 30+ Premium Ready Themes.
-* 840+ Google Fonts (Advanced Typography).
-* Filter by different product types
+* **30+ Professionally Pre-designed Themes.**
+* **840+ Google Fonts. (Advanced Typography)**
+* Enable/Disable option for Google fonts loading.
+* Filter the list of products you want to show in the slider:
 **-Featured**
 **-Categories**
 **-Tags**
@@ -85,14 +100,25 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 **-Top Rated**
 **-Most Viewed**
 **-Recently Viewed**
+**-Free Products**
 **-By Product ID or SKU**
-**-Products from Attributes**
-**-Exclude Categories & Tags**
-**-Free Products etc**
-* Special product category carousel slider.
+**-Products from Attributes. (color, size etc.)**
+**-Exclude Categories & Tags etc.**
+* Filter by different product types:
+**-Simple Product**
+**-Grouped Product**
+**-External/Affiliate Product**
+**-Variable product.**
+* Show the standard product contents. (Title, Rating, Price, Add to cart, Sale text, Excerpt, Read more text, category name etc.)
+* **You can easily show/hide and customize every product element in the slider.**
+* Build Product Slider from selected products.
+* **WooCommerce Product Category Slider or Carousel.**
+* **Display Sub or Child Category Slider.**
+* Show Hidden Products.
 * Hide Out of Stock Products.
-* Hide free Products.
-* Display On Sale, Best Selling, Featured, Most Viewed, Recently Viewed, Top Rated, Free Products from Specific Category.
+* Hide Free Products.
+* Duplicate or Clone option for Product Slider.
+* **Supports WPML for translating it into multiple languages.**
 * Show/hide product slider title.
 * Show/hide product image.
 * Set a default or custom placeholder image.
@@ -100,19 +126,14 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 * Change product image border, size(width) & hover color.
 * Whole product border, size (width) & hover color.
 * Modern highlighted box-shadow and material style for the product.
-* Product image hover effects (Mouse overlay).
-* Product image hard crop on the fly.
-* Adaptive Height on/off.
-* Set the product image dimension: (width or height) from settings.
-* GreyScale image hover effects.
-* Lightbox functionality for product images.
+* Product image hover effects. (Mouse overlay)
 * Show/hide product category.
 * Show/hide product name.
-* Product name word limit options.
+* Product name or title word limit options.
 * Product name & hover color change option.
 * Product name upper-case and normal or lower-case option.
 * Show/hide price for products in the slider.
-* Change product title and price font size.
+* Change the product title and price font size.
 * Product regular price & discount price color change.
 * Show/hide “Add to Cart” button for products in the slider.
 * Change “Add to Cart” button border, background & hover color.
@@ -122,81 +143,70 @@ Want more features? Upgrade to [__PRO Version__](https://shapedplugin.com/plugin
 * Sale ribbon text change option.
 * Show the product excerpt & read more button.
 * Change “Read More” button text and color.
-* Ribbon management like Sale, Out of Stock.
+* **Ribbon management like Sale, Out of Stock.**
 * Unique settings for each slider.
 * Control number of columns you want to show in the slider.
 * Set custom margin between the products.
-* Ticker Mode Slider.
+* **Ticker Mode Slider Carousel.**
 * AutoPlay on/off.
 * Slide speed control.
 * Stop on hover option.
-* Product order by (ID, date, random, title, modified).
-* Product order (Descending, Ascending).
+* Sort your products by ID, date, random, title, modified etc.
+* Product order. (Descending, Ascending)
 * Mouse drag enable/disable.
 * Endless loop for products in the slider.
-* 8+ different navigation position.
+* **8+ different navigation position.**
 * 7 different style navigation arrows.
-* Set number of products slide to scroll.
+* Set the number of products slide to scroll at a time.
+* Control number of the slide to scroll on mobile view.
 * Product pagination with dots and number.
 * Control pagination dots speed.
 * Pagination text, background, and active color change option.
-* Set the number of column in mobile, tablet & desktop.
+* Control product columns on different devices. (mobile, tablet & desktop)
+* **Product image hard crop on the fly.**
+* Set the product image dimension:(width or height) from settings.
+* Adaptive Height on/off.
+* Grey-scale image hover effects.
+* Lightbox functionality for product images.
+* **Product Image Flip option.**
 * Unlimited colors with the picker for most of the elements.
-* Product info or total content/text alignment (left, center, right).
-* Product QuickView, Wishlist, and Compare options.
-* Visual Composer add-ons supported.
+* Product info or total content/text alignment. (left, center, right)
+* **Product QuickView, Wishlist, and Compare options.**
+* **WPBakery Ready. (formerly Visual Composer)**
 * Widget Ready.
-* YITH WooCommerce QuickView plugin supported.
-* YITH WooCommerce Wishlist plugin supported.
-* YITH WooCommerce Compare plugin supported.
-* Translation Ready.
-* RTL (Right to Left) Ready.
+* RTL Ready.
+* YITH WooCommerce QuickView, Wishlist and Compare plugins compatible.
+* Translation Ready. (poedit with the provided pot file.)
+* **Custom CSS option to override styles, if necessary without editing the CSS files.**
+* Enqueue/Dequeue Google fonts and FontAwesome fonts.
+* Ability to hide default upsells and related products.
 * Simple and easy to use powerful back-end interface.
 * No more pain writing any shortcode.
-* SEO friendly and optimized for improving the website ranking.
-* All features of the free version.
+* SEO friendly and optimized for improving the website ranking in search engines.
 * And much more options.
 
-**Top Reasons to Buy Pro**
 
-* 24/7 Dedicated Support.
-* Extensive Online docs &amp; Tutorials.
-* 100% money back guarantee.
+= TOP REASONS TO BUY PRO =
 
-
-https://www.youtube.com/watch?v=N26gMvfeGiw
-
-
->If you like this plugin, please give us <a href="https://wordpress.org/support/plugin/woo-product-slider/reviews/#new-post">5 Star</a> to encourage for future improvement. As far as we are concerned, this is the next feature we want to include, if you have any suggestions or ideas, please <a href="https://shapedplugin.com/contact-us/">let us know</a>. Stand out from the CROWD. <a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/">Click here to purchase</a> the best premium WooCommerce Product Slider plugin now! We can guarantee you that you will never be unhappy using the PRO plugin and support.
-
-=== How to Show WooCommerce Specific Products ===
-[youtube https://www.youtube.com/watch?v=YEvybs3r-mk]
-
-=== How to Show WooCommerce Best Selling, Top Rated, Most Viewed, Recently Viewed Products ===
-[youtube https://www.youtube.com/watch?v=7Fj-mqctKVE]
-
-=== How to Show WooCommerce Upsells Products ===
-[youtube https://www.youtube.com/watch?v=o12iVMMN8QM]
-
-=== How to Show WooCommerce Related Products Slider ===
-[youtube https://www.youtube.com/watch?v=TvhEPEycHjg]
-
-=== How to Show WooCommerce Category Slider ===
-[youtube https://www.youtube.com/watch?v=ezuR_dSfBys]
-
-=== How to Add Image in Category Slider ===
-[youtube https://www.youtube.com/watch?v=13G4Lnzh4jA]
-
-=== How to Show Google Fonts ===
-[youtube https://www.youtube.com/watch?v=JKgA_kC3-Zs]
-
-=== How to Show Ticker Mode Slider ===
-[youtube https://www.youtube.com/watch?v=mIi4vq3Uhk4]
-
-=== How to Activate License ===
-[youtube https://www.youtube.com/watch?v=LzJX6qqUhik]
+* Full Documentation and [Tutorials](https://shapedplugin.com/docs/docs/woocommerce-product-slider-pro/video-tutorials/).
+* Fast and Friendly Support.
+* Lifetime Free Updates (built-in Automatic Updates)
+* 100% Money Back Guarantee.
 
 
+= PREMIUM SUPPORT AND DOCUMENTATION =
+
+The premium version of the plugin entitles you to get fast, friendly, and priority support with replies posted within 24 hours (without holidays). Please **[submit a support ticket](https://shapedplugin.com/ask-question/)** here. This will create a support ticket in our support portal. 
+
+For documentation and tutorials go to our **[Documentation](https://shapedplugin.com/docs/docs/woocommerce-product-slider-pro/)**.
+
+
+= AUTHOR =
+Designed and Developed by **[ShapedPlugin](https://shapedplugin.com/)**
+
+
+
+[youtube https://www.youtube.com/watch?v=N26gMvfeGiw]
 
 
 
@@ -290,6 +300,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.3, Aug 29, 2018 =
+* Fix: WooCommerce 3.4.4 support.
 
 = 2.1.2, February 16, 2018 =
 * Fix: WooCommerce 3.3.1 support.
