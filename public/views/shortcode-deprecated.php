@@ -128,7 +128,7 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 					if ( has_post_thumbnail( $que->post->ID ) ) {
 						$outline .= get_the_post_thumbnail( $que->post->ID, 'shop_catalog_image_size', array( 'class' => "wpsf-product-img" ) );
 					} else {
-						$outline .= '<img id="place_holder_thm" src="' . woocommerce_placeholder_img_src() . '" alt="Placeholder" />';
+						$outline .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
 					}
 					$outline .= '</a>';
 					$outline .= '<div class="wpsf-product-title"><a href="' . get_the_permalink() . '">' . get_the_title() . '</a></div>';

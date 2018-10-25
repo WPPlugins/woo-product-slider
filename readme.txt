@@ -301,6 +301,10 @@ Thanks!
 
 == Changelog ==
 
+= 2.1.4, Oct 01, 2018 =
+* Fix: WooCommerce 3.4.5 support.
+* Fix: Placeholder image issue.
+
 = 2.1.3, Aug 29, 2018 =
 * Fix: WooCommerce 3.4.4 support.
 
