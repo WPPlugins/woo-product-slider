@@ -92,7 +92,7 @@ class SP_Woo_Product_Slider_Functions {
                         <i class="sp-wps-font-icon icon-lifebuoy"></i>
                         <h3>Need any Assistance?</h3>
                         <p>Our Expert Support Team is always ready to help you out promptly.</p>
-                        <a href="https://wordpress.org/support/plugin/woo-product-slider" target="_blank" class="button button-primary">Contact Support</a>
+                        <a href="https://shapedplugin.com/support-forum/" target="_blank" class="button button-primary">Contact Support</a>
                     </div>
                 </div>
                 <div class="col">
@@ -108,7 +108,7 @@ class SP_Woo_Product_Slider_Functions {
                         <i class="sp-wps-font-icon icon-bug"></i>
                         <h3>Found any Bugs?</h3>
                         <p>Report any bug that you found, Get a instant solutions from developer.</p>
-                        <a href="https://github.com/ShapedPlugin/WooCommerce-Product-Slider" target="_blank" class="button button-primary">Report to GitHub</a>
+                        <a href="https://shapedplugin.com/support-forum/" target="_blank" class="button button-primary">Report a Bug</a>
                     </div>
                 </div>
             </div>

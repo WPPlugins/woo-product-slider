@@ -439,7 +439,7 @@
 		<div class="sp-wps-video-tutorial text-center">
 			<h2>Watch the Video</h2>
 			<div class="sp-wps-video-tutorial-video">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/flyRCb5lTcI?list=PLoUb-7uG-5jNQ086fi9a6yWzYfCpcmnJ3" frameborder="0" allowfullscreen></iframe>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/N26gMvfeGiw" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 			</div>
 		</div>
 
@@ -447,7 +447,7 @@
 	<div class="sp-wps-upgrade-footer text-center">
 		<div class="wps-overlay-color"></div>
 		<div class="sp-wps-client-thumb"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/thumb.png' ?>" alt=""></div>
-		<h2>Join the 4400+ Happy Users</h2>
+		<h2>Join the 7000+ Happy Users</h2>
 		<p>Ready to take advantage of all of the amazing features packed into <b>WooCommerce Product Slider PRO</b> for?
             We hope so! Pick up a license Today and start actually having fun building product sliders!</p>
 		<a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/"

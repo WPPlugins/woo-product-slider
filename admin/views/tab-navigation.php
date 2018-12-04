@@ -14,7 +14,7 @@ if ( $the_current_post_type == 'sp_wps_shortcodes' ) {
 			                                  alt="WooCommerce Product Slider"></div>
 			<div class="sp-wps-mbf-short-links">
 				<a href="https://shapedplugin.com/docs/woocommerce-product-slider/" target="_blank"><i class="sp-wps-font-icon icon-doc-text-inv"></i> Docs</a>
-				<a href="https://wordpress.org/support/plugin/woo-product-slider" target="_blank"><i class="sp-wps-font-icon
+				<a href="https://shapedplugin.com/support-forum/" target="_blank"><i class="sp-wps-font-icon
                 icon-lifebuoy"></i> Support</a>
 			</div>
 		</div>

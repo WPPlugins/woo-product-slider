@@ -1,11 +1,11 @@
-=== WooCommerce Product Slider ===
+=== SP WooCommerce Product Slider ===
 Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider, upsells, cross-sells, related products, related products slider
 Requires at least: 4.3
-Tested up to: 4.9.8
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tested up to: 5.0
+License: GPLv3
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Slide your WooCommerce Products in a tidy and professional slider or carousel with an easy Shortcode Generator. Customizable and No coding required!
 
@@ -72,7 +72,7 @@ A product slider is one of the best ways to highlight specific products and, if 
 
 = FOR FAST SUPPORT, FEATURE REQUEST, AND BUG REPORTING =
 
->Join Our [Facebook Group](https://www.facebook.com/groups/ShapedPlugin/) or Ask us at [Support Forum](https://wordpress.org/support/plugin/woo-product-slider).
+>Ask us at [Support Forum](https://shapedplugin.com/support-forum/).
 
 
 = WOOCOMMERCE PRODUCT SLIDER PRO =
@@ -277,7 +277,7 @@ Deactivate all plugins you are using and check if the problem is still occurring
 Ensure that your plugin version, your theme version and your WordPress and WooCommerce version (if required) are updated and that the problem you are experiencing has not already been solved in a later plugin update.
 If none of the previous listed actions helps you solve the problem, then, submit a ticket in the forum and describe your problem accurately, specify WordPress and WooCommerce versions you are using and any other information that might help us solve your problem as quickly as possible.
 
-PRO version users <a href="https://shapedplugin.com/support/">Support Forum</a> and Free or Lite Version <a href="https://wordpress.org/support/plugin/woo-product-slider">Support Forum</a>.
+PRO version users <a href="https://shapedplugin.com/support/">Support Forum</a> and Free or Lite Version <a href="https://shapedplugin.com/support-forum/">Support Forum</a>.
 
 
 = How to Upgrade to PRO version? =
@@ -300,6 +300,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.5 - Oct 25, 2018 =
+* Fix: WooCommerce 3.5.0 support.
 
 = 2.1.4, Oct 01, 2018 =
 * Fix: WooCommerce 3.4.5 support.
