@@ -96,49 +96,6 @@ class SP_WPS_ShortCode {
 
 		$outline = '';
 
-		$outline .= '
-	    <script type="text/javascript">
-	        jQuery(document).ready(function() {
-				jQuery("#sp-woo-product-slider-' . $post_id . '").slick({
-			        infinite: true,
-			        dots: ' . $wps_show_pagination . ',
-			        pauseOnHover: ' . $wps_pause_on_hover . ',
-			        slidesToShow: ' . $wps_number_of_column . ',
-			        speed: ' . $wps_scroll_speed . ',
-		            arrows: ' . $wps_show_navigation . ',
-                    prevArrow: "<div class=\'slick-prev\'><i class=\'sp-wps-font-icon icon-angle-left\'></i></div>",
-                    nextArrow: "<div class=\'slick-next\'><i class=\'sp-wps-font-icon icon-angle-right\'></i></div>",
-                    slidesToScroll: 1,
-                    autoplay: ' . $wps_auto_play . ',
-                    autoplaySpeed: ' . $wps_auto_play_speed . ',
-                    swipe: ' . $wps_touch_swipe . ',
-	                draggable: ' . $wps_mouse_draggable . ',
-                    rtl: ' . $wps_rtl . ',
-					responsive: [
-						    {
-						      breakpoint: 1100,
-						      settings: {
-						        slidesToShow: ' . $wps_number_of_column_desktop . '
-						      }
-						    },
-						    {
-						      breakpoint: 990,
-						      settings: {
-						        slidesToShow: ' . $wps_number_of_column_tablet . '
-						      }
-						    },
-						    {
-						      breakpoint: 650,
-						      settings: {
-						        slidesToShow: ' . $wps_number_of_column_mobile . '
-						      }
-						    }
-						  ]
-		        });
-
-		    });
-	    </script>';
-
 		$outline .= '<style type="text/css">';
 		if ( $wps_show_pagination == 'true' ) {
 			$outline .= 'div.wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section ul.slick-dots li button{
@@ -193,9 +150,11 @@ class SP_WPS_ShortCode {
 
 		$outline .= '</style>';
 
+		$sp_wps_conf = compact( 'wps_show_pagination', 'wps_pause_on_hover', 'wps_number_of_column', 'wps_scroll_speed', 'wps_show_navigation', 'wps_auto_play', 'wps_auto_play_speed', 'wps_touch_swipe', 'wps_mouse_draggable', 'wps_rtl', 'wps_number_of_column_desktop', 'wps_number_of_column_tablet', 'wps_number_of_column_mobile' );
 
 		if ( $wps_themes == 'theme_one' ) {
 			$outline .= '<div class="wps-slider-section wps-slider-section-' . $post_id . '">';
+			$outline .= '<div class="sp-wps-conf">' . wp_json_encode( $sp_wps_conf ) . '</div>';
 			if ( $wps_slider_title == 'true' ) {
 				$outline .= '<h2 style="color: ' . $wps_slider_title_color . '; font-size: ' . $wps_slider_title_font_size . 'px;" class="sp-woo-product-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
@@ -244,6 +203,7 @@ class SP_WPS_ShortCode {
 
 		} elseif ( $wps_themes == 'theme_two' ) {
 			$outline .= '<div class="wps-slider-section wps-slider-section-' . $post_id . '">';
+			$outline .= '<div class="sp-wps-conf">' . wp_json_encode( $sp_wps_conf ) . '</div>';
 			if ( $wps_slider_title == 'true' ) {
 				$outline .= '<h2 style="color: ' . $wps_slider_title_color . '; font-size: ' . $wps_slider_title_font_size . 'px;" class="sp-woo-product-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
@@ -295,7 +255,8 @@ class SP_WPS_ShortCode {
 			$outline .= '</div>';
 		} elseif ( $wps_themes == 'theme_three' ) {
 			$outline .= '<div class="wps-slider-section wps-slider-section-' . $post_id . '">';
-			if( $wps_slider_title == 'true' ) {
+			$outline .= '<div class="sp-wps-conf">' . wp_json_encode( $sp_wps_conf ) . '</div>';
+			if ( $wps_slider_title == 'true' ) {
 				$outline .= '<h2 style="color: ' . $wps_slider_title_color . '; font-size: ' . $wps_slider_title_font_size . 'px;" class="sp-woo-product-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
 			$outline .= '<div id="sp-woo-product-slider-' . $post_id . '" class="wps-product-section sp-wps-' . $wps_themes . '">';
@@ -352,7 +313,6 @@ class SP_WPS_ShortCode {
 
 		return $outline;
 	}
-
 
 	/**
 	 * Get post meta by id and key

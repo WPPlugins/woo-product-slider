@@ -61,7 +61,6 @@ if ( ! class_exists( 'SP_WPS_Shortcode_Render_Dep' ) ) {
 				array( 'posts_per_page' => '-1', 'post_type' => 'product' )
 			);
 
-
 			$outline = '';
 
 			$outline .= '<style>
@@ -72,7 +71,6 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 	color: ' . $color . ';
 }
 </style>';
-
 
 			$outline .= '
 	    <script type="text/javascript">
@@ -153,7 +151,6 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 			}
 			$outline .= '</div>';
 			$outline .= '</div>';
-
 
 			wp_reset_query();
 

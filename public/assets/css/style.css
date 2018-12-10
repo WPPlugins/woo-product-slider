@@ -1,4 +1,5 @@
-div.wps-product-section {
+div.wps-product-section,
+.wps-slider-section .sp-wps-conf {
     display: none;
 }
 

@@ -301,6 +301,10 @@ Thanks!
 
 == Changelog ==
 
+= 2.1.6 - Dec 04, 2018 =
+* Improved: Slider script improved.
+* Fix: WooCommerce 3.5.2 support.
+
 = 2.1.5 - Oct 25, 2018 =
 * Fix: WooCommerce 3.5.0 support.
 
