@@ -1,9 +1,9 @@
 === SP WooCommerce Product Slider ===
 Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
-Tags: slider, best product slider for woocommerce shop, carousel, woocommerce product slider, widget products slider, multiple product slider, product, product carousel, product slider, best product slider, smooth product slider, clean woocommerce product slider,  product content slider, product contents carousel, product slider, product slider carousel for woocommerce, products, Products carousel, products slider, products slider, responsive product slider, responsive product carousel, slider for woocommerce, woo slider, woocommerce, woocommerce advance slider, woocommerce best selling products, WooCommerce category slider, Woocommerce featured products, woocommerce image slider, woocommerce latest products, woocommerce most selling products, woocommerce older products, woocommerce on sale products, woocommerce product carousel, woocommerce product carousel slider, WooCommerce Product images, woocommerce product slider, WooCommerce Products, woocommerce products carousel, woocommerce products slider, woocommerce recent product carousel, woocommerce recent product slider, woocommerce recent products, woocommerce slider, stop on hover slider, autoplay slider, woo product slider, upsells, cross-sells, related products, related products slider
+Tags: woocommerce product slider, woocommerce products carousel, woocommerce product carousel slider, woocommerce widget product slider, product carousel, product slider, best woocommerce product slider, best product slider, product slider for woocommerce, product carousel for woocommerce, woocommerce category slider, woocommerce child category, woocommerce best selling products slider, upsells products, cross-sells related products, related products slider, specific products slider, on sale products display, woocommerce featured products carousel, woocommerce free products, woocommerce out of stock products, woocommerce products from category, woocommerce to rated products, woocommerce most viewed products, woocommerce products from attributes,simple product, grouped product, external/affiliate product, variable product, woo product slider
 Requires at least: 4.3
-Tested up to: 5.0
+Tested up to: 5.0.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -301,6 +301,9 @@ Thanks!
 
 == Changelog ==
 
+= 2.1.7 - Dec 10, 2018 =
+* Fix: Slider script displaying issue.
+
 = 2.1.6 - Dec 04, 2018 =
 * Improved: Slider script improved.
 * Fix: WooCommerce 3.5.2 support.
@@ -344,7 +347,6 @@ Thanks!
 = 1.4 =
 * Added star rating option.
 * Sume CSS tweakings.
-
 
 = 1.3.1 =
 * Added loop option.

@@ -30,8 +30,8 @@
 	) );
 	$this->metaboxform->select_products_from( array(
 		'id'      => 'wps_products_from',
-		'name'    => __( 'Product Type', 'woo-product-slider' ),
-		'desc'    => __( 'Select as the product type of list.', 'woo-product-slider' ),
+		'name'    => __( 'Product From', 'woo-product-slider' ),
+		'desc'    => __( 'Select an option to show the product from.', 'woo-product-slider' ),
 		'default' => 'latest'
 	) );
 
