@@ -159,13 +159,16 @@ class SP_WPS_ShortCode {
 			$outline .= ' data-slick=\'{"dots": ' . $wps_show_pagination . ', "pauseOnHover": ' . $wps_pause_on_hover . ', "slidesToShow": ' . $wps_number_of_column . ', "speed": ' . $wps_scroll_speed . ', "arrows": ' . $wps_show_navigation . ', "autoplay": ' . $wps_auto_play . ', "autoplaySpeed": ' . $wps_auto_play_speed . ', "swipe": ' . $wps_touch_swipe . ', "draggable": ' . $wps_mouse_draggable . ', "rtl": ' . $wps_rtl . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $wps_number_of_column_desktop . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $wps_number_of_column_tablet . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $wps_number_of_column_mobile . ' } } ] }\' >';
 
 			if ( $que->have_posts() ) {
-				while ( $que->have_posts() ) : $que->the_post();
+				while ( $que->have_posts() ) :
+					$que->the_post();
 					global $product;
 
 					$outline .= '<div class="wpsf-product">';
 					$outline .= '<a href="' . esc_url( get_the_permalink() ) . '">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
-						$outline .= get_the_post_thumbnail( $que->post->ID, 'shop_catalog_image_size', array( 'class' => "wpsf-product-img" ) );
+						$product_thumb = 'shop_catalog_image_size';
+						$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
+						$outline .= get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
 					} else {
 						$outline .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
 					}
@@ -208,13 +211,16 @@ class SP_WPS_ShortCode {
 			$outline .= ' data-slick=\'{"dots": ' . $wps_show_pagination . ', "pauseOnHover": ' . $wps_pause_on_hover . ', "slidesToShow": ' . $wps_number_of_column . ', "speed": ' . $wps_scroll_speed . ', "arrows": ' . $wps_show_navigation . ', "autoplay": ' . $wps_auto_play . ', "autoplaySpeed": ' . $wps_auto_play_speed . ', "swipe": ' . $wps_touch_swipe . ', "draggable": ' . $wps_mouse_draggable . ', "rtl": ' . $wps_rtl . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $wps_number_of_column_desktop . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $wps_number_of_column_tablet . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $wps_number_of_column_mobile . ' } } ] }\' >';
 
 			if ( $que->have_posts() ) {
-				while ( $que->have_posts() ) : $que->the_post();
+				while ( $que->have_posts() ) :
+					$que->the_post();
 					global $product;
 
 					$outline .= '<div class="wpsf-product">';
 					$outline .= '<a href="' . esc_url( get_the_permalink() ) . '">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
-						$outline .= get_the_post_thumbnail( $que->post->ID, 'shop_catalog_image_size', array( 'class' => "wpsf-product-img" ) );
+						$product_thumb = 'shop_catalog_image_size';
+						$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
+						$outline .= get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
 					} else {
 						$outline .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
 					}
@@ -260,14 +266,17 @@ class SP_WPS_ShortCode {
 			$outline .= ' data-slick=\'{"dots": ' . $wps_show_pagination . ', "pauseOnHover": ' . $wps_pause_on_hover . ', "slidesToShow": ' . $wps_number_of_column . ', "speed": ' . $wps_scroll_speed . ', "arrows": ' . $wps_show_navigation . ', "autoplay": ' . $wps_auto_play . ', "autoplaySpeed": ' . $wps_auto_play_speed . ', "swipe": ' . $wps_touch_swipe . ', "draggable": ' . $wps_mouse_draggable . ', "rtl": ' . $wps_rtl . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $wps_number_of_column_desktop . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $wps_number_of_column_tablet . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $wps_number_of_column_mobile . ' } } ] }\' >';
 
 			if ( $que->have_posts() ) {
-				while ( $que->have_posts() ) : $que->the_post();
+				while ( $que->have_posts() ) :
+					$que->the_post();
 					global $product;
 
 					$outline .= '<div class="wpsf-product">';
 					$outline .= '<div class="sp-wps-product-image-area">';
 					$outline .= '<a href="' . esc_url( get_the_permalink() ) . '">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
-						$outline .= get_the_post_thumbnail( $que->post->ID, 'shop_catalog_image_size', array( 'class' => "wpsf-product-img" ) );
+						$product_thumb = 'shop_catalog_image_size';
+						$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
+						$outline .= get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
 					} else {
 						$outline .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
 					}
