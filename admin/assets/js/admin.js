@@ -10,6 +10,5 @@ jQuery(function ($) {
             horizontalOrder: true
         });
     });
-
-
+    
 });

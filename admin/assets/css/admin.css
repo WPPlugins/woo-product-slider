@@ -13,7 +13,15 @@ div.sp-wps-help .wp-badge{
     box-shadow: none;
     height: auto;
 }
-
+div.sp-wps-help .headline-feature.feature-video {
+    position: relative;
+    margin: 40px 0;
+    padding-bottom: 56.25%;
+    width: 100%;
+    max-width: 100%;
+    height: 0;
+    text-align: center;
+}
 div.sp-wps-help .headline-feature.feature-video iframe{
     position: absolute;
     top: 0;
@@ -60,6 +68,9 @@ div.sp-wps-help .sp-wps-pro-features .feature-section .sp-wps-feature{
     box-shadow: 0 0 10px 0 #dddddd;
     margin: 4px;
     border: 0 solid;
+}
+div.sp-wps-help.about-wrap .sp-wps-pro-features [class$="-col"] .col+.col{
+    margin-left: 0;
 }
 div.sp-wps-help .sp-wps-pro-features .feature-section.three-col .col{
     min-width: 31.3%;
