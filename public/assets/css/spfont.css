@@ -10,7 +10,7 @@
   font-style: normal;
 }
 
- [class^="icon-"]:before, [class*=" icon-"]:before {
+ [class^="sp-wps-font-icon"]:before, [class*=" sp-wps-font-icon"]:before {
   font-family: "spfont";
   font-style: normal;
   font-weight: normal;

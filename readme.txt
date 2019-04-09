@@ -301,6 +301,9 @@ Thanks!
 
 == Changelog ==
 
+= 2.1.10 - Mar 07, 2019 =
+* Fix: Icon conflict issue.
+
 = 2.1.9 - Mar 02, 2019 =
 * Fix: WordPress 5.1 compatible issue.
 
