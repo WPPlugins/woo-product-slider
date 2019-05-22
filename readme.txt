@@ -18,12 +18,12 @@ https://www.youtube.com/watch?v=CE0VJoJhAjw
 
 = Overview =
 
-**WooCommerce Product Slider** is the best product slider carousel plugin to slide your WooCommerce Products in a tidy and professional way. It allows you to create easily attractive product slider carousel on your site or shop and increase conversions & sales. You can display product slider in pages, posts, custom template, and even widget. It comes with built-in intuitive Shortcode Generator to easily control the look and function of the product slider.
+**SP WooCommerce Product Slider** is the best product slider carousel plugin to slide your WooCommerce Products in a tidy and professional way. It allows you to create easily attractive product slider carousel on your site or shop and increase conversions & sales. You can display product slider in pages, posts, custom template, and even widget. It comes with built-in intuitive Shortcode Generator to easily control the look and function of the product slider.
 
 It has an extremely user-friendly Shortcode Generator back-end interface that can help you to build a modern and versatile product slider carousel that cannot be missed in a professional site or shop.
 
 
-= Why WooCommerce Product Slider? =
+= Why SP WooCommerce Product Slider? =
 
 Product Sliders are able to make your shop or site show a large number of products in a tidy and professional way keeping your site fast. And it makes your site look much more professional, clean and sharp in your potential customers' eyes.
 
@@ -75,9 +75,9 @@ A product slider is one of the best ways to highlight specific products and, if 
 >Ask us at [Support Forum](https://shapedplugin.com/support-forum/).
 
 
-= WOOCOMMERCE PRODUCT SLIDER PRO =
+= SP WOOCOMMERCE PRODUCT SLIDER PRO =
 
-**[WooCommerce Product Slider Pro](https://shapedplugin.com/plugin/woocommerce-product-slider-pro/)** vastly improves your styling & functional experience and lets you build beautiful WooCommerce product slider carousels fast how and wherever you want without coding skills. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
+**[SP WooCommerce Product Slider Pro](https://shapedplugin.com/plugin/woocommerce-product-slider-pro/)** vastly improves your styling & functional experience and lets you build beautiful WooCommerce product slider carousels fast how and wherever you want without coding skills. The Premium version of the plugin comes with the following useful and advanced features. Check it out now!
 
 
 = PRO FEATURES INCLUDES =
@@ -222,8 +222,8 @@ Designed and Developed by **[ShapedPlugin](https://shapedplugin.com/)**
 
 = AUTOMATIC INSTALLATION (EASIEST WAY) =
 
-To do an automatic install of WooCommerce Product Slider, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
-In the search field type "WooCommerce Product Slider" by ShapedPlugin. Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
+To do an automatic install of SP WooCommerce Product Slider, log in to your WordPress dashboard, navigate to the Plugins menu and click Add New.
+In the search field type "SP WooCommerce Product Slider" by ShapedPlugin. Once you have found it you can install it by simply clicking "Install Now" and then "Activate".
 
 = MANUAL INSTALLATION =
 
@@ -266,7 +266,7 @@ For including on the template, copy and paste the PHP code into your template fi
 
 = Is the plugin compatible with all WordPress themes? =
 
-WooCommerce Product Slider works with any theme if themes are developed according to WordPress standard and WooCommerce guidelines.
+SP WooCommerce Product Slider works with any theme if themes are developed according to WordPress standard and WooCommerce guidelines.
 
 
 = How can I get support if the plugin is not working? =
@@ -300,6 +300,9 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.1.11 - Apr 09, 2019 =
+* Fix: Divi Builder css issue.
 
 = 2.1.10 - Mar 07, 2019 =
 * Fix: Icon conflict issue.

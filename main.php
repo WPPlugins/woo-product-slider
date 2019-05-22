@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:     WooCommerce Product Slider
+ * Plugin Name:     SP WooCommerce Product Slider
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
- * Description:     WooCommerce Product Slider allows you to display responsive product sliders on your website.
- * Version:         2.1.10
+ * Description:     SP WooCommerce Product Slider allows you to display responsive product sliders on your website.
+ * Version:         2.1.11
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPLv3
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * WC requires at least: 2.6.0
- * WC tested up to: 3.5.5
+ * WC tested up to: 3.6.2
  * Text Domain:     woo-product-slider
  * Domain Path:     /languages
  */
@@ -32,7 +32,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.1.10';
+		public $version = '2.1.11';
 
 		/**
 		 * @var SP_WPS_MetaBox $metabox
@@ -43,7 +43,6 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 * @var SP_WPS_ShortCodes $shortcode
 		 */
 		public $shortcode;
-
 
 		/**
 		 * @var SP_WPS_Router $router
@@ -114,6 +113,11 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 			if ( ! in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
 				add_action( 'admin_notices', array( $this, 'error_admin_notice' ) );
 			}
+			// wqv plugin is not installed notice.
+			if ( empty( get_option( 'sp-wqv-notice-dismissed' ) ) ) {
+				add_action( 'admin_notices', array( $this, 'admin_notice' ) );
+			}
+			add_action( 'wp_ajax_dismiss_wqv_notice', array( $this, 'dismiss_wqv_notice' ) );
 		}
 
 		/**
@@ -163,12 +167,11 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		public function add_plugin_action_links( $links, $file ) {
 
 			if ( $file == SP_WPS_BASENAME ) {
-				$new_links = array(
-					sprintf( '<a href="%s" style="%s">%s</a>', 'https://shapedplugin.com/plugin/woocommerce-product-slider-pro', 'color:red;font-weight:bold', __( 'Go Pro!', 'woo-product-slider' ) ),
-					sprintf( '<a href="%s">%s</a>', admin_url( 'edit.php?post_type=sp_wps_shortcodes' ), __( 'Shortcode Generator', 'woo-product-slider' ) ),
-				);
+				$new_links = sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_wps_shortcodes' ), __( 'Create Slider', 'woo-product-slider' ) );
 
-				return array_merge( $new_links, $links );
+				array_unshift( $links, $new_links );
+
+				$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-product-slider-pro' );
 			}
 
 			return $links;
@@ -296,6 +299,68 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		public function error_admin_notice() {
 			$outline = '<div class="error"><p>'. __( 'Please install and activate <strong>WooCommerce</strong> plugin to make the <strong>WooCommerce Product Slider</strong> work.', 'woo-product-slider' ) . '</p></div>';
 			echo $outline;
+		}
+
+		/**
+		 * Show notice if WQV plugin is not installed
+		 *
+		 * @since 2.1.11
+		 *
+		 * @return void
+		 */
+		public function admin_notice() {
+			if ( current_user_can( 'install_plugins' ) ) {
+
+				$action      = empty( $_GET['sp-wqv'] ) ? '' : \sanitize_text_field( $_GET['sp-wqv'] );
+				$plugin      = 'woo-quickview/woo-quick-view.php';
+				require_once( SP_WPS_PATH . 'class/wqv.php' );
+				$wqv_install = new SP_WPS_WQV;
+
+				if ( $action === 'install' ) {
+					$wqv_install->install_plugin( 'https://downloads.wordpress.org/plugin/woo-quickview.zip' );
+				} elseif ( $action === 'activate' ) {
+					$wqv_install->activate_wqv_plugin( $plugin );
+				}
+
+				if ( ! class_exists( 'SP_Woo_Quick_View_Pro' ) ) {
+					if ( \file_exists( WP_PLUGIN_DIR . '/' . $plugin ) ) {
+						if ( ! \is_plugin_active( $plugin ) ) {
+							$this->wqv_notice_message( 'activate' );
+						}
+					} else {
+						$this->wqv_notice_message( 'install' );
+					}
+				}
+			}
+		}
+
+		/**
+		 * WQV notice message
+		 *
+		 * @since 2.1.11
+		 *
+		 * @param String $type
+		 *
+		 * @return void
+		 */
+		public function wqv_notice_message( $type ) {
+			$actual_link = esc_url( ( isset( $_SERVER['HTTPS'] ) ? "https" : "http" ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
+			$sign = empty( $_GET ) ? '?' : '&';
+
+			echo '<div class="updated notice is-dismissible notice-wqv"><p>';
+			echo __( 'Please ' . $type . ' <a href="' . $actual_link . $sign . 'sp-wqv=' . $type . '">WooCommerce Quick View</a> plugin to get the Quick View feature.', 'woo-product-slider' );
+			echo '</p></div>';
+		}
+
+		/**
+		 * Dismiss WQV notice message
+		 *
+		 * @since 2.1.11
+		 *
+		 * @return void
+		 */
+		public function dismiss_wqv_notice() {
+			update_option( 'sp-wqv-notice-dismissed', 1 );
 		}
 
 	}

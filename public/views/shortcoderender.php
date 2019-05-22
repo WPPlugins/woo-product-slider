@@ -98,50 +98,50 @@ class SP_WPS_ShortCode {
 
 		$outline .= '<style type="text/css">';
 		if ( $wps_show_pagination == 'true' ) {
-			$outline .= 'div.wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section ul.slick-dots li button{
+			$outline .= 'div#wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section ul.slick-dots li button{
 				background-color:' . $wps_pagination_color . ';
 			}
-			div.wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section ul.slick-dots li.slick-active button{
+			div#wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section ul.slick-dots li.slick-active button{
 				background-color:' . $wps_pagination_active_color . ';
 			}';
 		}
 		if ( $wps_show_navigation == 'true' ) {
-			$outline .= 'div.wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section .slick-arrow{
+			$outline .= 'div#wps-slider-section #sp-woo-product-slider-' . $post_id . '.wps-product-section .slick-arrow{
 				color:' . $wps_nav_arrow_color . ';
 				background-color:' . $wps_nav_arrow_bg . ';
 			}';
 		}
 		if ( $wps_show_navigation == 'true' && $wps_slider_title == 'false' ) {
 			$outline .= '
-			div.wps-slider-section.wps-slider-section-' . $post_id . '{
+			div#wps-slider-section.wps-slider-section-' . $post_id . '{
 				padding-top: 45px;
 			}';
 		}
 		if ( $wps_product_name == 'true' ) {
-			$outline .= 'div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-title a{
+			$outline .= 'div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-title a{
 				color: ' . $wps_product_name_color . ';
 				font-size: ' . $wps_product_name_font_size . 'px;
 			}
-			div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-title a:hover{
+			div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-title a:hover{
 				color: ' . $wps_product_name_hover_color . ';
 			}';
 		}
 		if ( $wps_product_price == 'true' ) {
-			$outline .= 'div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-price{
+			$outline .= 'div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-price{
 				color: ' . $wps_price_color . ';
 			}
-			div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-price del span{
+			div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-product-price del span{
 				color: ' . $wps_discount_price_color . ';
 			}';
 		}
 		if ( $wps_add_to_cart == 'true' ) {
-			$outline .= 'div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-cart-button a{
+			$outline .= 'div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-cart-button a:not(.sp-wqvpro-view-button):not(.sp-wqv-view-button){
 				color: ' . $wps_add_to_cart_color . ';
 				background-color: ' . $wps_add_to_cart_bg . ';
 				border-color: ' . $wps_add_to_cart_border_color . ';
 			}
-			div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-cart-button a:hover,
-			div.wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-cart-button a.added_to_cart{
+			div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-cart-button a:not(.sp-wqvpro-view-button):not(.sp-wqv-view-button):hover,
+			div#wps-slider-section #sp-woo-product-slider-' . $post_id . ' .wpsf-cart-button a.added_to_cart{
 				color: ' . $wps_add_to_cart_hover_color . ';
 				background-color: ' . $wps_add_to_cart_hover_bg . ';
 				border-color: ' . $wps_add_to_cart_border_hover_color . ';
@@ -151,7 +151,7 @@ class SP_WPS_ShortCode {
 		$outline .= '</style>';
 
 		if ( $wps_themes == 'theme_one' ) {
-			$outline .= '<div class="wps-slider-section wps-slider-section-' . $post_id . '">';
+			$outline .= '<div id="wps-slider-section" class="wps-slider-section wps-slider-section-' . $post_id . '">';
 			if ( $wps_slider_title == 'true' ) {
 				$outline .= '<h2 style="color: ' . $wps_slider_title_color . '; font-size: ' . $wps_slider_title_font_size . 'px;" class="sp-woo-product-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
@@ -203,7 +203,7 @@ class SP_WPS_ShortCode {
 			$outline .= '</div>';
 
 		} elseif ( $wps_themes == 'theme_two' ) {
-			$outline .= '<div class="wps-slider-section wps-slider-section-' . $post_id . '">';
+			$outline .= '<div id="wps-slider-section" class="wps-slider-section wps-slider-section-' . $post_id . '">';
 			if ( $wps_slider_title == 'true' ) {
 				$outline .= '<h2 style="color: ' . $wps_slider_title_color . '; font-size: ' . $wps_slider_title_font_size . 'px;" class="sp-woo-product-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
@@ -258,7 +258,7 @@ class SP_WPS_ShortCode {
 			$outline .= '</div>';
 			$outline .= '</div>';
 		} elseif ( $wps_themes == 'theme_three' ) {
-			$outline .= '<div class="wps-slider-section wps-slider-section-' . $post_id . '">';
+			$outline .= '<div id="wps-slider-section" class="wps-slider-section wps-slider-section-' . $post_id . '">';
 			if ( $wps_slider_title == 'true' ) {
 				$outline .= '<h2 style="color: ' . $wps_slider_title_color . '; font-size: ' . $wps_slider_title_font_size . 'px;" class="sp-woo-product-slider-section-title">' . get_the_title( $post_id ) . '</h2>';
 			}
