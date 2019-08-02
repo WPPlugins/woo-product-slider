@@ -11,7 +11,7 @@ if ( $the_current_post_type == 'sp_wps_shortcodes' ) {
 	<div class="sp-wps-metabox-framework">
 		<div class="sp-wps-mbf-banner">
 			<div class="sp-wps-mbf-logo"><img src="<?php echo SP_WPS_URL ?>admin/assets/images/woo-product-slider.png"
-			                                  alt="WooCommerce Product Slider"></div>
+			                                  alt="Product Slider for WooCommerce"></div>
 			<div class="sp-wps-mbf-short-links">
 				<a href="https://shapedplugin.com/docs/woocommerce-product-slider/" target="_blank"><i class="sp-wps-font-icon icon-doc-text-inv"></i> Docs</a>
 				<a href="https://shapedplugin.com/support-forum/" target="_blank"><i class="sp-wps-font-icon

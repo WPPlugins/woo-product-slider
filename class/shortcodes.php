@@ -57,7 +57,7 @@ class SP_WPS_ShortCodes {
 		$args = array(
 			'labels'          => $labels,
 			'hierarchical'    => false,
-			'description'     => __( 'WooCommerce Product Slider', 'woo-product-slider' ),
+			'description'     => __( 'Product Slider for WooCommerce', 'woo-product-slider' ),
 			'public'          => false,
 			'show_ui'         => true,
 			'show_in_menu'    => true,

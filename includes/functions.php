@@ -55,7 +55,7 @@ class SP_Woo_Product_Slider_Functions {
 		if (class_exists('SP_WooCommerce_Product_Slider_PRO')) {
 			?>
 			<div class="notice notice-error is-dismissible">
-				<p><b>WooCommerce Product Slider</b> free version is active. Please, deactivate the free version to get better performance of the pro version.</p>
+				<p><b>Product Slider for WooCommerce</b> free version is active. Please, deactivate the free version to get better performance of the pro version.</p>
 			</div>
 			<?php
 		}
@@ -65,7 +65,7 @@ class SP_Woo_Product_Slider_Functions {
 	 * Admin Menu
 	 */
 	function admin_menu() {
-		add_submenu_page('edit.php?post_type=sp_wps_shortcodes', __('WooCommerce Product Slider Help', 'woo-product-slider'), __('Help', 'woo-product-slider' ), 'manage_options', 'wps_help', array( $this, 'help_page_callback'));
+		add_submenu_page('edit.php?post_type=sp_wps_shortcodes', __( 'Product Slider for WooCommerce Help', 'woo-product-slider' ), __( 'Help', 'woo-product-slider' ), 'manage_options', 'wps_help', array( $this, 'help_page_callback' ));
 	}
 
 	/**
@@ -74,8 +74,8 @@ class SP_Woo_Product_Slider_Functions {
 	public function help_page_callback() {
 		?>
 		<div class="wrap about-wrap sp-wps-help">
-			<h1><?php _e('Welcome to WooCommerce Product Slider!', 'woo-product-slider'); ?></h1>
-			<p class="about-text"><?php _e('Thank you for installing WooCommerce Product Slider! You\'re now running the most popular WooCommerce Product Slider plugin. This video will help you get started with the plugin.', 'woo-product-slider'); ?></p>
+			<h1><?php _e( 'Welcome to Product Slider for WooCommerce!', 'woo-product-slider' ); ?></h1>
+			<p class="about-text"><?php _e( 'Thank you for installing Product Slider for WooCommerce! You\'re now running the most popular Product Slider for WooCommerce plugin. This video will help you get started with the plugin.', 'woo-product-slider' ); ?></p>
 			<div class="wp-badge"></div>
 
 			<hr>
@@ -99,7 +99,7 @@ class SP_Woo_Product_Slider_Functions {
 					<div class="sp-wps-feature sp-wps-text-center">
 						<i class="sp-wps-font-icon icon-doc-text-inv"></i>
 						<h3>Looking for Documentation?</h3>
-						<p>We have detailed documentation on every aspects of WooCommerce Product Slider.</p>
+						<p>We have detailed documentation on every aspects of Product Slider for WooCommerce.</p>
 						<a href="https://shapedplugin.com/docs/woocommerce-product-slider/" target="_blank" class="button button-primary">Documentation</a>
 					</div>
 				</div>
@@ -116,13 +116,13 @@ class SP_Woo_Product_Slider_Functions {
 			<hr>
 
 			<div class="sp-wps-pro-features">
-				<h2 class="sp-wps-text-center">Upgrade to WooCommerce Product Slider Pro!</h2>
+				<h2 class="sp-wps-text-center">Upgrade to Product Slider Pro for WooCommerce!</h2>
 				<p class="sp-wps-text-center sp-wps-pro-subtitle">We've added 100+ extra features in our Premium Version of this plugin. Let’s see some amazing features.</p>
 				<div class="feature-section three-col">
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>30+ Premium Ready Themes</h3>
-							<p>WooCommerce Product Slider Pro comes with 30+ amazing premium ready theme styles which are fully customizable directly from the plugin settings panel. You can choose any theme styles or more from several theme styles to fit your requirements. These themes can help you make your website a professional & quality appearance.</p>
+							<p>Product Slider Pro for WooCommerce comes with 30+ amazing premium ready theme styles which are fully customizable directly from the plugin settings panel. You can choose any theme styles or more from several theme styles to fit your requirements. These themes can help you make your website a professional & quality appearance.</p>
 						</div>
 					</div>
 					<div class="col">
@@ -134,7 +134,7 @@ class SP_Woo_Product_Slider_Functions {
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Tailor-made Responsivity</h3>
-							<p>WooCommerce Product Slider Pro is 100% responsive and using intuitive breakpoints settings that you can customise the number of slides displayed on a desktop, tablet, and mobile. With the premium version of the plugin, you can set the number of product columns to show simultaneously in the carousel according to the specific device resolution.</p>
+							<p>Product Slider Pro for WooCommerce is 100% responsive and using intuitive breakpoints settings that you can customise the number of slides displayed on a desktop, tablet, and mobile. With the premium version of the plugin, you can set the number of product columns to show simultaneously in the carousel according to the specific device resolution.</p>
 						</div>
 					</div>
 					<div class="col">
@@ -152,7 +152,7 @@ class SP_Woo_Product_Slider_Functions {
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Products from Exclude Categories or Tags</h3>
-							<p>This is another cool feature of WooCommerce Product Slider Pro. This feature will allow you to show excluding specific product categories on the slider.
+							<p>This is another cool feature of Product Slider Pro for WooCommerce. This feature will allow you to show excluding specific product categories on the slider.
 								Let's say you have 3 Product Categories like Category 1, Category 2, Category 3. You want to create a slider which will show all category products except Category 2. The Pro plugin makes it possible.</p>
 						</div>
 					</div>
@@ -202,7 +202,7 @@ class SP_Woo_Product_Slider_Functions {
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Ticker Mode Carousel</h3>
-							<p>This is an another amazing feature of WooCommerce Product Slider Pro. It slides with infinite loop, with no Pause. You can set the speed and if the slider pauses on hover. You can enable or disable this option easily from the beginning of slider settings.</p>
+							<p>This is an another amazing feature of Product Slider Pro for WooCommerce. It slides with infinite loop, with no Pause. You can set the speed and if the slider pauses on hover. You can enable or disable this option easily from the beginning of slider settings.</p>
 						</div>
 					</div>
 					<div class="col">
@@ -214,7 +214,7 @@ class SP_Woo_Product_Slider_Functions {
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Product Quick-View, Wishlist, & Compare Options</h3>
-							<p>WooCommerce Product Slider Pro has three amazing features like Quick-View, Wishlist, & Compare Options. These three important features can help you attract your product and increase sales. And it is only possible with Pro version.</p>
+							<p>Product Slider Pro for WooCommerce has three amazing features like Quick-View, Wishlist, & Compare Options. These three important features can help you attract your product and increase sales. And it is only possible with Pro version.</p>
 						</div>
 					</div>
 					<div class="col">
@@ -226,13 +226,13 @@ class SP_Woo_Product_Slider_Functions {
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Ticker Carousel Slider</h3>
-							<p>This is another amazing feature of WooCommerce Product Slider Pro. It slides smoothly with the infinite loop, with no Pause. You can set the speed and if the slider pauses on hover. You can enable or disable this option easily from the beginning of slider settings.</p>
+							<p>This is another amazing feature of Product Slider Pro for WooCommerce. It slides smoothly with the infinite loop, with no Pause. You can set the speed and if the slider pauses on hover. You can enable or disable this option easily from the beginning of slider settings.</p>
 						</div>
 					</div>
 					<div class="col">
 						<div class="sp-wps-feature">
 							<h3><span class="dashicons dashicons-yes"></span>Slider Settings</h3>
-							<p>In the slider settings of the WooCommerce Product Slider Pro plugin, you can set how many products to scroll at a time in the slider or show, the transition speed, autoplay, swipe, pause on hover, infinite loop, mouse draggable, ticker mode, and many other settings.</p>
+							<p>In the slider settings of the Product Slider Pro for WooCommerce plugin, you can set how many products to scroll at a time in the slider or show, the transition speed, autoplay, swipe, pause on hover, infinite loop, mouse draggable, ticker mode, and many other settings.</p>
 						</div>
 					</div>
 					<div class="col">
@@ -306,7 +306,7 @@ class SP_Woo_Product_Slider_Functions {
 	public function admin_footer( $text ) {
 		if ( 'sp_wps_shortcodes' == get_post_type() ) {
 			$url = 'https://wordpress.org/support/plugin/woo-product-slider/reviews/?filter=5#new-post';
-			$text = sprintf( __( 'If you like <strong>WooCommerce Product Slider</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-product-slider' ), $url );
+			$text = sprintf( __( 'If you like <strong>Product Slider for WooCommerce</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-product-slider' ), $url );
 		}
 
 		return $text;

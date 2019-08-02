@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WooCommerce Product Slider - route class
+ * Product Slider for WooCommerce - route class
  * @since 2.0
  */
 class SP_WPS_Router {

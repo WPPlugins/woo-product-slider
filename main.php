@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name:     SP WooCommerce Product Slider
+ * Plugin Name:     Product Slider for WooCommerce
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
- * Description:     SP WooCommerce Product Slider allows you to display responsive product sliders on your website.
- * Version:         2.1.11
+ * Description:     Product Slider for WooCommerce allows you to display responsive product sliders on your shop or site.
+ * Version:         2.1.12
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPLv3
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * WC requires at least: 2.6.0
- * WC tested up to: 3.6.2
+ * WC tested up to: 3.6.3
  * Text Domain:     woo-product-slider
  * Domain Path:     /languages
  */
@@ -32,7 +32,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.1.11';
+		public $version = '2.1.12';
 
 		/**
 		 * @var SP_WPS_MetaBox $metabox
@@ -137,7 +137,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 *
 		 * @since 2.0
 		 *
-		 * @param  string $name
+		 * @param  string      $name
 		 * @param  string|bool $value
 		 */
 		public function define( $name, $value ) {
@@ -159,7 +159,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		/**
 		 * Add plugin action menu
 		 *
-		 * @param array $links
+		 * @param array  $links
 		 * @param string $file
 		 *
 		 * @return array
@@ -285,6 +285,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 
 		/**
 		 * Redirect after active
+		 *
 		 * @param $plugin
 		 */
 		function redirect_help_page( $plugin ) {
@@ -297,7 +298,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 * WooCommerce not installed error message
 		 */
 		public function error_admin_notice() {
-			$outline = '<div class="error"><p>'. __( 'Please install and activate <strong>WooCommerce</strong> plugin to make the <strong>WooCommerce Product Slider</strong> work.', 'woo-product-slider' ) . '</p></div>';
+			$outline = '<div class="error"><p>' . __( 'Please install and activate <strong>WooCommerce</strong> plugin to make the <strong>Product Slider for WooCommerce</strong> work.', 'woo-product-slider' ) . '</p></div>';
 			echo $outline;
 		}
 
@@ -311,10 +312,10 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		public function admin_notice() {
 			if ( current_user_can( 'install_plugins' ) ) {
 
-				$action      = empty( $_GET['sp-wqv'] ) ? '' : \sanitize_text_field( $_GET['sp-wqv'] );
-				$plugin      = 'woo-quickview/woo-quick-view.php';
-				require_once( SP_WPS_PATH . 'class/wqv.php' );
-				$wqv_install = new SP_WPS_WQV;
+				$action = empty( $_GET['sp-wqv'] ) ? '' : \sanitize_text_field( $_GET['sp-wqv'] );
+				$plugin = 'woo-quickview/woo-quick-view.php';
+				require_once SP_WPS_PATH . 'class/wqv.php';
+				$wqv_install = new SP_WPS_WQV();
 
 				if ( $action === 'install' ) {
 					$wqv_install->install_plugin( 'https://downloads.wordpress.org/plugin/woo-quickview.zip' );
@@ -344,8 +345,8 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 * @return void
 		 */
 		public function wqv_notice_message( $type ) {
-			$actual_link = esc_url( ( isset( $_SERVER['HTTPS'] ) ? "https" : "http" ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
-			$sign = empty( $_GET ) ? '?' : '&';
+			$actual_link = esc_url( ( isset( $_SERVER['HTTPS'] ) ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
+			$sign        = empty( $_GET ) ? '?' : '&';
 
 			echo '<div class="updated notice is-dismissible notice-wqv"><p>';
 			echo __( 'Please ' . $type . ' <a href="' . $actual_link . $sign . 'sp-wqv=' . $type . '">WooCommerce Quick View</a> plugin to get the Quick View feature.', 'woo-product-slider' );

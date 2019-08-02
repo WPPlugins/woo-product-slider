@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * WooCommerce Product Slider - Shortcode Render class
+ * Product Slider for WooCommerce - Shortcode Render class
  * @since 1.0
  */
 if ( ! class_exists( 'SP_WPS_Shortcode_Render_Dep' ) ) {

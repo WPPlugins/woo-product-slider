@@ -12,7 +12,7 @@
 		<div class="sp-wps-container">
 			<div class="sp-wps-col-lg-7">
 				<h1 class="sp-wps-upgrade-title">with PRO Version you get more Advanced Functionality & Flexibility</h1>
-				<h4 class="sp-wps-upgrade-subtitle">Upgrade to <b>PRO</b> Version of  <b>WooCommerce Product Slider</b>  to benefit
+				<h4 class="sp-wps-upgrade-subtitle">Upgrade to <b>PRO</b> Version of  <b>Product Slider for WooCommerce</b>  to benefit
                     from all features!</h4>
 			</div>
 			<div class="sp-wps-col-lg-5">
@@ -40,7 +40,7 @@
 					<h4><i>(Make your Site a Professional & Quality Appearance)</i></h4>
 					<p>Ready themes with product content layout styles, animations hover effects, overlay effects, unlimited colors & styling with borders and background, fonts, text-transform, size as well as millions of possibilities with live preview.</p>
 
-                    <p>WooCommerce Product Slider Pro comes with 30+ amazing ready pre-defined theme styles which are fully customizable directly from the plugin settings panel. You can choose any theme styles or more from several theme styles to fit your requirements. These themes can help you make your website a professional & quality appearance. Stand out with your products from the crowds!</p>
+                    <p>Product Slider Pro for WooCommerce comes with 30+ amazing ready pre-defined theme styles which are fully customizable directly from the plugin settings panel. You can choose any theme styles or more from several theme styles to fit your requirements. These themes can help you make your website a professional & quality appearance. Stand out with your products from the crowds!</p>
 				</div>
 
 			</div>
@@ -73,7 +73,7 @@
 				<div class="sp-wps-content">
 					<h2>TAILOR-MADE RESPONSIVITY</h2>
 					<h4><i>(Control on Standard Desktop, Tablet & Mobile)</i></h4>
-					<p>WooCommerce Product Slider Pro is 100% responsive and using intuitive breakpoints settings that you can customise the number of slides displayed on a desktop, tablet, and mobile.</p>
+					<p>Product Slider Pro for WooCommerce is 100% responsive and using intuitive breakpoints settings that you can customise the number of slides displayed on a desktop, tablet, and mobile.</p>
 
                     <p>Total control on your carousel at any resolution! With the premium version of the plugin, you can set the number of product columns to show simultaneously in the carousel according to the specific device resolution.</p>
 
@@ -115,23 +115,21 @@
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
 					<h2>PRODUCTS FROM EXCLUDE CATEGORIES & TAGS</h2>
-					<p>This is another cool feature of WooCommerce Product Slider Pro. This feature will allow you to show excluding specific product categories on the slider.</p>
+					<p>This is another cool feature of Product Slider Pro for WooCommerce. This feature will allow you to show excluding specific product categories on the slider.</p>
 
-					<p>Let's say you have 3 Product Categories like Category 1, Category 2, Category 3. You want to create a slider which will show all category products except Category 2. WooCommerce Product Slider Pro makes it possible.</p>
+					<p>Let's say you have 3 Product Categories like Category 1, Category 2, Category 3. You want to create a slider which will show all category products except Category 2. Product Slider Pro for WooCommerce makes it possible.</p>
 				</div>
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss6.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss6.png' ?>" alt=""></div>
 
 			</div>
 		</div>
 		
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss7.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss7.png' ?>" alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -278,7 +276,7 @@
 					<h4><i>(Font family, size, transform, letter spacing, line-height, & color)</i></h4>
 					<p>With Premium version, You can add your desired font in the slider from 840+ Google Fonts. You can easily customize the Font family, size, transform, letter spacing, color, and line-height for each and every content of the product. You have full control of the fonts & styles!</p>
 
-					<p>Manage any content with 840+ google fonts with live preview. That’s robust features of WooCommerce Product Slider Pro that can never be missed by creative people to make site beautiful and unique feel.</p>
+					<p>Manage any content with 840+ google fonts with live preview. That’s robust features of Product Slider Pro for WooCommerce that can never be missed by creative people to make site beautiful and unique feel.</p>
 				</div>
 
 			</div>
@@ -288,9 +286,9 @@
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
 					<h2>TICKER CAROUSEL SLIDER</h2>
-					<p>This is another amazing feature of WooCommerce Product Slider Pro. It slides smoothly with the infinite loop, with no Pause. You can set the speed and if the slider pauses on hover. You can enable or disable this option easily from the beginning of carousel settings.</p>
+					<p>This is another amazing feature of Product Slider Pro for WooCommerce. It slides smoothly with the infinite loop, with no Pause. You can set the speed and if the slider pauses on hover. You can enable or disable this option easily from the beginning of carousel settings.</p>
 
-					<p>By default Ticker Mode is disabled. The Ticker Mode is a really excellent feature for the WooCommerce Product Slider Pro plugin which helps you to build a next level product slider for your shop or website.</p>
+					<p>By default Ticker Mode is disabled. The Ticker Mode is a really excellent feature for the Product Slider Pro for WooCommerce plugin which helps you to build a next level product slider for your shop or website.</p>
 				</div>
 
 			</div>
@@ -309,7 +307,7 @@
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
 					<h2>CAROUSEL SETTINGS</h2>
-					<p>In the carousel settings of the WooCommerce Product Slider Pro plugin, you can set how many products to scroll at a time in the carousel or show, the transition speed, autoplay, swipe, pause on hover, infinite loop, mouse draggable, ticker mode, and many other settings.</p>
+					<p>In the carousel settings of the Product Slider Pro for WooCommerce plugin, you can set how many products to scroll at a time in the carousel or show, the transition speed, autoplay, swipe, pause on hover, infinite loop, mouse draggable, ticker mode, and many other settings.</p>
 				</div>
 
 			</div>
@@ -448,7 +446,7 @@
 		<div class="wps-overlay-color"></div>
 		<div class="sp-wps-client-thumb"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/thumb.png' ?>" alt=""></div>
 		<h2>Join the 7000+ Happy Users</h2>
-		<p>Ready to take advantage of all of the amazing features packed into <b>WooCommerce Product Slider PRO</b> for?
+		<p>Ready to take advantage of all of the amazing features packed into <b>Product Slider Pro for WooCommerce</b> for?
             We hope so! Pick up a license Today and start actually having fun building product sliders!</p>
 		<a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/"
 		   class="button button-large free-upgrade-btn upgrade-btn" target="_blank">Get PRO Version Now!</a><a

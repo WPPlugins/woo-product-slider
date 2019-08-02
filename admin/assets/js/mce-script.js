@@ -4,7 +4,7 @@
 			text: false,
             icon: false,
             image: url + '/icon-32.png',
-            tooltip: 'WooCommerce Product Slider',
+			tooltip: 'Product Slider for WooCommerce',
             onclick: function () {
                 editor.windowManager.open({
                     title: 'Insert Shortcode',
