@@ -198,21 +198,20 @@ div#wps-slider-section .wps-product-section .star-rating span {
     position: absolute;
     padding-top: 1.5em;
 }
-
 div#wps-slider-section .wps-product-section .star-rating:before {
-    content: '\e80c\e80c\e80c\e80c\e80c';
+    content: "\f005\f005\f005\f005\f005";
     position: absolute;
     color: #C8C8C8;
-    font-family: "spfont";
+    font-family: FontAwesome;
     left: 0;
     letter-spacing: 1px;
+    opacity: 1;
 }
-
-div#wps-slider-section .wps-product-section .star-rating span:before {
-    content: '\e80c\e80c\e80c\e80c\e80c';
+div#wps-slider-section .wps-product-section .star-rating span:before{
+    content: "\f005\f005\f005\f005\f005";
     position: absolute;
     color: #F4C100;
-    font-family: "spfont";
+    font-family: FontAwesome;
     top: 0;
     left: 0;
     letter-spacing: 1px;

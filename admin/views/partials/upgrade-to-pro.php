@@ -445,7 +445,7 @@
 	<div class="sp-wps-upgrade-footer text-center">
 		<div class="wps-overlay-color"></div>
 		<div class="sp-wps-client-thumb"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/thumb.png' ?>" alt=""></div>
-		<h2>Join the 7000+ Happy Users</h2>
+		<h2>Join the 15000+ Happy Users</h2>
 		<p>Ready to take advantage of all of the amazing features packed into <b>Product Slider Pro for WooCommerce</b> for?
             We hope so! Pick up a license Today and start actually having fun building product sliders!</p>
 		<a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/"

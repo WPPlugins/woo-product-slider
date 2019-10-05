@@ -3,7 +3,7 @@
 		editor.addButton('sp_wps_mce_button', {
 			text: false,
             icon: false,
-            image: url + '/icon-32.png',
+			image: url + '/icon.svg',
 			tooltip: 'Product Slider for WooCommerce',
             onclick: function () {
                 editor.windowManager.open({

@@ -75,7 +75,7 @@ class SP_Woo_Product_Slider_Functions {
 		?>
 		<div class="wrap about-wrap sp-wps-help">
 			<h1><?php _e( 'Welcome to Product Slider for WooCommerce!', 'woo-product-slider' ); ?></h1>
-			<p class="about-text"><?php _e( 'Thank you for installing Product Slider for WooCommerce! You\'re now running the most popular Product Slider for WooCommerce plugin. This video will help you get started with the plugin.', 'woo-product-slider' ); ?></p>
+			<p class="about-text"><?php _e( 'Thank you for installing Product Slider for WooCommerce! You\'re now running the most popular WooCommerce Product Slider plugin. This video will help you get started with the plugin.', 'woo-product-slider' ); ?></p>
 			<div class="wp-badge"></div>
 
 			<hr>
@@ -89,7 +89,7 @@ class SP_Woo_Product_Slider_Functions {
 			<div class="feature-section three-col">
 				<div class="col">
 					<div class="sp-wps-feature sp-wps-text-center">
-						<i class="sp-wps-font-icon icon-lifebuoy"></i>
+						<i class="fa fa-life-ring"></i>
 						<h3>Need any Assistance?</h3>
 						<p>Our Expert Support Team is always ready to help you out promptly.</p>
 						<a href="https://shapedplugin.com/support-forum/" target="_blank" class="button button-primary">Contact Support</a>
@@ -97,7 +97,7 @@ class SP_Woo_Product_Slider_Functions {
 				</div>
 				<div class="col">
 					<div class="sp-wps-feature sp-wps-text-center">
-						<i class="sp-wps-font-icon icon-doc-text-inv"></i>
+						<i class="fa fa-file-text"></i>
 						<h3>Looking for Documentation?</h3>
 						<p>We have detailed documentation on every aspects of Product Slider for WooCommerce.</p>
 						<a href="https://shapedplugin.com/docs/woocommerce-product-slider/" target="_blank" class="button button-primary">Documentation</a>
@@ -105,7 +105,7 @@ class SP_Woo_Product_Slider_Functions {
 				</div>
 				<div class="col">
 					<div class="sp-wps-feature sp-wps-text-center">
-						<i class="sp-wps-font-icon icon-bug"></i>
+						<i class="fa fa-bug"></i>
 						<h3>Found any Bugs?</h3>
 						<p>Report any bug that you found, Get a instant solutions from developer.</p>
 						<a href="https://shapedplugin.com/support-forum/" target="_blank" class="button button-primary">Report a Bug</a>

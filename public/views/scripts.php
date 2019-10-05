@@ -39,14 +39,14 @@ class SP_WPS_Front_Scripts {
 	 */
 	function front_scripts() {
 		// CSS Files.
-		wp_enqueue_style( 'sp-wps-slick', SP_WPS_URL . 'public/assets/css/slick.css', array(), SP_WPS_VERSION );
-		wp_enqueue_style( 'sp-wps-font', SP_WPS_URL . 'public/assets/css/spfont.css', array(), SP_WPS_VERSION );
-		wp_enqueue_style( 'sp-wps-style', SP_WPS_URL . 'public/assets/css/style.css', array(), SP_WPS_VERSION );
-		wp_enqueue_style( 'sp-wps-style-dep', SP_WPS_URL . 'public/assets/css/style-deprecated.css', array(), SP_WPS_VERSION );
+		wp_register_style( 'sp-wps-slick', SP_WPS_URL . 'public/assets/css/slick.css', array(), SP_WPS_VERSION );
+		wp_register_style( 'sp-wps-font-awesome', SP_WPS_URL . 'public/assets/css/font-awesome.min.css', array(), SP_WPS_VERSION );
+		wp_register_style( 'sp-wps-style', SP_WPS_URL . 'public/assets/css/style.css', array(), SP_WPS_VERSION );
+		wp_register_style( 'sp-wps-style-dep', SP_WPS_URL . 'public/assets/css/style-deprecated.css', array(), SP_WPS_VERSION );
 
 		// JS Files.
-		wp_enqueue_script( 'sp-wps-slick-min-js', SP_WPS_URL . 'public/assets/js/slick.min.js', array( 'jquery' ), SP_WPS_VERSION, false );
-		wp_enqueue_script( 'sp-wps-slick-config-js', SP_WPS_URL . 'public/assets/js/slick-config.js', array( 'sp-wps-slick-min-js' ), SP_WPS_VERSION, false );
+		wp_register_script( 'sp-wps-slick-min-js', SP_WPS_URL . 'public/assets/js/slick.min.js', array( 'jquery' ), SP_WPS_VERSION, false );
+		wp_register_script( 'sp-wps-slick-config-js', SP_WPS_URL . 'public/assets/js/slick-config.js', array( 'sp-wps-slick-min-js' ), SP_WPS_VERSION, false );
 
 	}
 

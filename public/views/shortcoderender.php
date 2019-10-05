@@ -150,6 +150,13 @@ class SP_WPS_ShortCode {
 
 		$outline .= '</style>';
 
+		wp_enqueue_style( 'sp-wps-slick' );
+		wp_enqueue_style( 'sp-wps-font-awesome' );
+		wp_enqueue_style( 'sp-wps-style' );
+
+		wp_enqueue_script( 'sp-wps-slick-min-js' );
+		wp_enqueue_script( 'sp-wps-slick-config-js' );
+
 		if ( $wps_themes == 'theme_one' ) {
 			$outline .= '<div id="wps-slider-section" class="wps-slider-section wps-slider-section-' . $post_id . '">';
 			if ( $wps_slider_title == 'true' ) {

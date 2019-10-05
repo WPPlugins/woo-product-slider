@@ -14,56 +14,56 @@
 	$this->metaboxform->select_slider_type( array(
 		'id'      => 'wps_slider_type',
 		'name'    => __( 'Slider Type', 'woo-product-slider' ),
-		'desc'    => __( 'Select which slider you want to display.', 'woo-product-slider' ),
+		'desc'    => __( 'Select which type of slider you want to show', 'woo-product-slider' ),
 		'default' => 'product_slider'
 	) );
 	$this->metaboxform->select( array(
 		'id'      => 'wps_themes',
 		'name'    => __( 'Select Theme', 'woo-product-slider' ),
-		'desc'    => __( 'Select which theme you want to display.', 'woo-product-slider' ),
+		'desc'    => __( 'Select which theme style you want to display. Browse themes <a href="https://shapedplugin.com/demo/woocommerce-product-slider-pro/" target="_blank">demo</a> in action!', 'woo-product-slider' ),
 		'options' => array(
-			'theme_one' => __( 'Theme One', 'woo-product-slider' ),
-			'theme_two' => __( 'Theme Two', 'woo-product-slider' ),
+			'theme_one'   => __( 'Theme One', 'woo-product-slider' ),
+			'theme_two'   => __( 'Theme Two', 'woo-product-slider' ),
 			'theme_three' => __( 'Theme Three', 'woo-product-slider' ),
 		),
 		'default' => 'theme_one'
 	) );
 	$this->metaboxform->select_products_from( array(
 		'id'      => 'wps_products_from',
-		'name'    => __( 'Product From', 'woo-product-slider' ),
-		'desc'    => __( 'Select an option to show the product from.', 'woo-product-slider' ),
+		'name'    => __( 'Filter Products', 'woo-product-slider' ),
+		'desc'    => __( 'Select an option to filter the products.', 'woo-product-slider' ),
 		'default' => 'latest'
 	) );
 
 	$this->metaboxform->number( array(
 		'id'      => 'wps_number_of_column',
-		'name'    => __( 'Number of Column', 'woo-product-slider' ),
-		'desc'    => __( 'Set number of column for the screen larger than 1100px.', 'woo-product-slider' ),
+		'name'    => __( 'Column(s) in Desktop', 'woo-product-slider' ),
+		'desc'    => __( 'Set number of column(s) in desktop for the screen larger than 1100px.', 'woo-product-slider' ),
 		'default' => 4
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'wps_number_of_column_desktop',
-		'name'    => __( 'Number of Column on Desktop', 'woo-product-slider' ),
-		'desc'    => __( 'Set number of column on desktop for the screen smaller than 1100px.', 'woo-product-slider' ),
+		'name'    => __( 'Column(s) in Small Desktop', 'woo-product-slider' ),
+		'desc'    => __( 'Set number of column(s) in small desktop for the screen smaller than 1100px.', 'woo-product-slider' ),
 		'default' => 3
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'wps_number_of_column_tablet',
-		'name'    => __( 'Number of Column on Tablet', 'woo-product-slider' ),
-		'desc'    => __( 'Set number of column on tablet for the screen smaller than 990px.', 'woo-product-slider' ),
+		'name'    => __( 'Column(s) in Tablet', 'woo-product-slider' ),
+		'desc'    => __( 'Set number of column(s) in tablet for the screen smaller than 990px.', 'woo-product-slider' ),
 		'default' => 2
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'wps_number_of_column_mobile',
-		'name'    => __( 'Number of Column on Mobile', 'woo-product-slider' ),
-		'desc'    => __( 'Set number of column on mobile for the screen smaller than 650px.', 'woo-product-slider' ),
+		'name'    => __( 'Column(s) in Mobile', 'woo-product-slider' ),
+		'desc'    => __( 'Set number of column(s) in mobile for the screen smaller than 650px.', 'woo-product-slider' ),
 		'default' => 1
 	) );
 	$this->metaboxform->number( array(
 		'id'      => 'wps_number_of_total_products',
-		'name'    => __( 'Total Products', 'woo-product-slider' ),
-		'desc'    => __( 'Number of Total products to show.', 'woo-product-slider' ),
-		'default' => 50
+		'name'    => __( 'Total Products to Show', 'woo-product-slider' ),
+		'desc'    => __( 'Set number of total products to show.', 'woo-product-slider' ),
+		'default' => 12
 	) );
 	$this->metaboxform->select( array(
 		'id'      => 'wps_order_by',

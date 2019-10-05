@@ -4,7 +4,7 @@
  * @package woo-product-slider
  */
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
 /**
@@ -43,7 +43,7 @@ if ( ! class_exists( 'SP_WPS_Shortcode_Render_Dep' ) ) {
 			add_shortcode( 'woo-product-slider', array( $this, 'sp_woo_product_slider_old_shortcode' ) );
 		}
 
-		// old shortcode
+		// old shortcode.
 		function sp_woo_product_slider_old_shortcode( $atts ) {
 			extract( shortcode_atts( array(
 				'id'            => '01',
@@ -57,61 +57,70 @@ if ( ! class_exists( 'SP_WPS_Shortcode_Render_Dep' ) ) {
 				'rating'        => 'true',
 			), $atts, 'woo-product-slider' ) );
 
-			$que = new WP_Query(
-				array( 'posts_per_page' => '-1', 'post_type' => 'product' )
+			$args = array(
+				'post_type'           => 'product',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 12,
 			);
+			$que = new WP_Query( $args );
 
 			$outline = '';
 
 			$outline .= '<style>
-div#sp-woo-product-slider-free' . $id . '.wpsf-product-section .slick-arrow:hover,
-div.wpsf-slider-section .wpsf-cart-button a:hover,
-div#sp-woo-product-slider-free' . $id . '.wpsf-product-section ul.slick-dots li button{background-color: ' . $color . '; border-color: ' . $color . '; color: #fff; }
-div.wpsf-slider-section .wpsf-product-title a:hover{
-	color: ' . $color . ';
-}
-</style>';
+			div#sp-woo-product-slider-free' . $id . '.wpsf-product-section .slick-arrow:hover,
+			div.wpsf-slider-section .wpsf-cart-button a:hover,
+			div#sp-woo-product-slider-free' . $id . '.wpsf-product-section ul.slick-dots li button{background-color: ' . $color . '; border-color: ' . $color . '; color: #fff; }
+			div.wpsf-slider-section .wpsf-product-title a:hover{
+				color: ' . $color . ';
+			}
+			</style>';
 
 			$outline .= '
-	    <script type="text/javascript">
-	            jQuery(document).ready(function() {
-				jQuery("#sp-woo-product-slider-free' . $id . '").slick({
-			        infinite: true,
-			        dots: ' . $pagination . ',
-			        pauseOnHover: ' . $stop_on_hover . ',
-			        slidesToShow: ' . $items . ',
-			        slidesToScroll: 1,
-			        autoplay: ' . $auto_play . ',
-		            arrows: ' . $nav . ',
-		            prevArrow: "<div class=\'slick-prev\'><i class=\'sp-wps-font-icon icon-angle-left\'></i></div>",
-	                nextArrow: "<div class=\'slick-next\'><i class=\'sp-wps-font-icon icon-angle-right\'></i></div>",
-		            responsive: [
-						    {
-						      breakpoint: 1000,
-						      settings: {
-						        slidesToShow: 3
-						      }
-						    },
-						    {
-						      breakpoint: 700,
-						      settings: {
-						        slidesToShow: 2
-						      }
-						    },
-						    {
-						      breakpoint: 460,
-						      settings: {
-						        slidesToShow: 1
-						      }
-						    }
-						  ]
-		        });
+			<script type="text/javascript">
+					jQuery(document).ready(function() {
+					jQuery("#sp-woo-product-slider-free' . $id . '").slick({
+						infinite: true,
+						dots: ' . $pagination . ',
+						pauseOnHover: ' . $stop_on_hover . ',
+						slidesToShow: ' . $items . ',
+						slidesToScroll: 1,
+						autoplay: ' . $auto_play . ',
+						arrows: ' . $nav . ',
+						prevArrow: "<div class=\'slick-prev\'><i class=\'fa fa-angle-left\'></i></div>",
+						nextArrow: "<div class=\'slick-next\'><i class=\'fa fa-angle-right\'></i></div>",
+						responsive: [
+								{
+								breakpoint: 1000,
+								settings: {
+									slidesToShow: 3
+								}
+								},
+								{
+								breakpoint: 700,
+								settings: {
+									slidesToShow: 2
+								}
+								},
+								{
+								breakpoint: 460,
+								settings: {
+									slidesToShow: 1
+								}
+								}
+							]
+					});
 
-		    });
-	    </script>';
+				});
+			</script>';
+
+			wp_enqueue_style( 'sp-wps-slick' );
+			wp_enqueue_style( 'sp-wps-font-awesome' );
+			wp_enqueue_style( 'sp-wps-style-dep' );
+
+			wp_enqueue_script( 'sp-wps-slick-min-js' );
 
 			$outline .= '<div class="wpsf-slider-section">';
-			if($title !== ""){
+			if ( $title !== "" ) {
 				$outline .= '<h2 class="wpsf-section-title">' . $title . '</h2>';
 			}
 
@@ -124,7 +133,7 @@ div.wpsf-slider-section .wpsf-product-title a:hover{
 					$outline .= '<div class="wpsf-product">';
 					$outline .= '<a href="' . esc_url( get_the_permalink() ) . '">';
 					if ( has_post_thumbnail( $que->post->ID ) ) {
-						$outline .= get_the_post_thumbnail( $que->post->ID, 'shop_catalog_image_size', array( 'class' => "wpsf-product-img" ) );
+						$outline .= get_the_post_thumbnail( $que->post->ID, 'shop_catalog_image_size', array( 'class' => 'wpsf-product-img' ) );
 					} else {
 						$outline .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
 					}

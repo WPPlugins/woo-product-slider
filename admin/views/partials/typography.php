@@ -7,12 +7,12 @@
 
 <div id="sp-wps-tab-4" class="sp-wps-mbf-tab-content sp-wps-mbf-tab-typography">
 
-    <div class="sp-wpspro-notice">These Typography (840+ Google Fonts) options are available in the <b><a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/" target="_blank">Pro Version</a></b>.</div>
+    <div class="sp-wpspro-notice">These Typography (840+ Google Fonts) options are available in the <b><a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/" target="_blank">Pro Version</a></b>!</div>
     <?php
     $this->metaboxform->typography_type( array(
 	    'id'      => 'wps_slider_title_font',
-	    'name'    => __( 'Slider Title Font', 'woo-product-slider' ),
-	    'desc'    => __( 'Set slider title font properties.', 'woo-product-slider' ),
+	    'name'    => __( 'Slider Section Title Font', 'woo-product-slider' ),
+	    'desc'    => __( 'Set slider section title font properties.', 'woo-product-slider' ),
     ) );
     $this->metaboxform->typography_type( array(
 	    'id'      => 'wps_product_name_font',

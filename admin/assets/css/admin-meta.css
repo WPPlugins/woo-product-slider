@@ -17,32 +17,31 @@
 }
 
 .sp-wps-metabox-framework .sp-wps-mbf-banner{
-    background-color: #955b89;
-    padding: 24px 28px;
+    background-color: #624575;
+    background: linear-gradient(-45deg, #a46497, #624575);
+    padding: 21px 28px;
     overflow: hidden;
 }
-.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-logo{
+.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-logo {
     float: left;
 }
-.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-logo img{
+.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-logo img {
     display: block;
+    max-width: 196px;
 }
-.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links{
+.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links {
     float: right;
-    line-height: 31px;
+    line-height: 30px;
 }
-.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links a{
+.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links a {
     color: #ffffff;
     text-decoration: none;
-    margin-left: 16px;
     font-size: 15px;
+    font-weight: 600;
 }
-.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links a:focus{
+.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links a:focus {
     outline: none;
     box-shadow: none;
-}
-.sp-wps-metabox-framework .sp-wps-mbf-banner .sp-wps-mbf-short-links a i{
-    margin-right: 5px;
 }
 .sp-wps-metabox-framework .sp-wps-mbf {
     display: inline-flex;
@@ -59,12 +58,12 @@
     border-right: 0;
 }
 
-.sp-wps-mbf .sp-wps-col-lg-3 .spsc-code{
+.sp-wps-mbf .sp-wps-col-lg-3 .spsc-code {
     background-color: #f6ebf3;
     padding: 10px 10px;
     display: inline-block;
 }
-.sp-wps-mbf .sp-wps-col-lg-3 .selectable{
+.sp-wps-mbf .sp-wps-col-lg-3 .selectable {
     -webkit-user-select: all;
     -moz-user-select: all;
     -ms-user-select: all;
@@ -146,9 +145,7 @@
 .sp-wps-metabox-framework a.nav-tab:hover {
     cursor: pointer;
 }
-
-.sp-wps-metabox-framework a.nav-tab i.sp-wps-font-icon {
-    width: 20px;
+.sp-wps-metabox-framework a.nav-tab i.fa {
     margin-right: 5px;
     font-size: 14px;
     text-align: center;
@@ -206,6 +203,14 @@
 /*Meta fields*/
 .sp-wps-element {
     padding: 22px 30px;
+}
+
+.sp-field-subheading {
+    font-size: 14px;
+    font-weight: bold;
+    color: #23282d;
+    background-color: #f7f7f7 !important;
+    border-bottom: 1px solid rgba(238, 238, 238, 0.1);
 }
 
 .sp-wps-element div.sp-wps-input-label,
@@ -350,7 +355,7 @@ Upgrade to Pro
     color: #fff;
     border-radius: 0;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     height: auto !important;
     line-height: 24px !important;
     padding: 13px 20px !important;

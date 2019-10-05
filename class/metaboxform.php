@@ -142,8 +142,8 @@ class SP_WPS_MetaBoxForm {
 		echo $this->field_before( $args );
 		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select" %3$s>', $name, $args['id'],
             $multiple ); ?>
-		<option value="product_slider">Product Slider</option>
-		<option value="category_slider" disabled>Category Slider (Pro)</option>
+		<option value="product_slider">Product</option>
+		<option value="category_slider" disabled>Category (Pro)</option>
 		<?php
 		echo '</select>';
 		echo $this->field_after();
@@ -241,22 +241,24 @@ class SP_WPS_MetaBoxForm {
             $multiple ); ?>
 		<option value="latest">Latest</option>
 		<option value="featured" disabled>Featured (Pro)</option>
-		<option value="products_from_category" disabled>Products from Category (Pro)</option>
-		<option value="products_from_exclude_category" disabled>Products from Exclude Category (Pro)</option>
-		<option value="products_from_tag" disabled>Products from Tag (Pro)</option>
-		<option value="products_from_exclude_tag" disabled>Products from Exclude Tag (Pro)</option>
+		<option value="products_from_category" disabled>Category (Pro)</option>
+		
+		<option value="products_from_tag" disabled>Tag (Pro)</option>
+		
 		<option value="best_selling" disabled>Best Selling (Pro)</option>
-		<option value="related_products" disabled>Related Products (Pro)</option>
+		<option value="related_products" disabled>Related (Pro)</option>
 		<option value="upsells" disabled>Upsells (Pro)</option>
-		<option value="cross-sells" disabled>Cross Sells (Pro)</option>
+		<option value="cross-sells" disabled>Cross-sells (Pro)</option>
 		<option value="top_rated" disabled>Top Rated (Pro)</option>
 		<option value="on_sale" disabled>On Sale (Pro)</option>
-		<option value="specific_products" disabled>Specific Products (Pro)</option>
+		<option value="specific_products" disabled>Specific (Pro)</option>
 		<option value="most_viewed" disabled>Most Viewed (Pro)</option>
 		<option value="recently_viewed" disabled>Recently Viewed (Pro)</option>
-		<option value="products_from_sku" disabled>Products from SKU (Pro)</option>
-		<option value="products_from_attribute" disabled>Products from Attribute (Pro)</option>
-		<option value="free_products" disabled>Free Products (Pro)</option>
+		<option value="products_from_sku" disabled>SKU (Pro)</option>
+		<option value="products_from_attribute" disabled>Attribute (Pro)</option>
+		<option value="free_products" disabled>Free (Pro)</option>
+		<option value="products_from_exclude_category" disabled>Exclude Category (Pro)</option>
+		<option value="products_from_exclude_tag" disabled>Exclude Tag (Pro)</option>
 		<?php
 		echo '</select>';
 		echo $this->field_after();

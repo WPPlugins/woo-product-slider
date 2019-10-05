@@ -36,6 +36,7 @@
 		'desc'    => __( 'Check to activate pause on hover.', 'woo-product-slider' ),
 		'default' => 'on',
 	) );
+	echo '<div class="sp-wps-element sp-field-subheading">Navigation</div>',
 	$this->metaboxform->checkbox( array(
 		'id'      => 'wps_show_navigation',
 		'name'    => __( 'Navigation', 'woo-product-slider' ),
@@ -45,17 +46,18 @@
 	$this->metaboxform->color( array(
 		'id'      => 'wps_nav_arrow_color',
 		'type'    => 'color',
-		'name'    => __( 'Navigation Arrow Color', 'woo-product-slider' ),
-		'desc'    => __( 'Pick a color for navigation arrows.', 'woo-product-slider' ),
+		'name'    => __( 'Color', 'woo-product-slider' ),
+		'desc'    => __( 'Set color for the slider navigation.', 'woo-product-slider' ),
 		'default' => '#ffffff'
 	) );
 	$this->metaboxform->color( array(
 		'id'      => 'wps_nav_arrow_bg',
 		'type'    => 'color',
-		'name'    => __( 'Navigation Arrow Background', 'woo-product-slider' ),
-		'desc'    => __( 'Pick a color for navigation arrows background.', 'woo-product-slider' ),
+		'name'    => __( 'Background', 'woo-product-slider' ),
+		'desc'    => __( 'Set background color for the slider navigation.', 'woo-product-slider' ),
 		'default' => '#444444'
 	) );
+	echo '<div class="sp-wps-element sp-field-subheading">Pagination</div>',
 	$this->metaboxform->checkbox( array(
 		'id'      => 'wps_show_pagination',
 		'name'    => __( 'Pagination', 'woo-product-slider' ),
@@ -65,17 +67,18 @@
 	$this->metaboxform->color( array(
 		'id'      => 'wps_pagination_color',
 		'type'    => 'color',
-		'name'    => __( 'Pagination Dots Background', 'woo-product-slider' ),
-		'desc'    => __( 'Used as the pagination dots background color.', 'woo-product-slider' ),
+		'name'    => __( 'Dots Color', 'woo-product-slider' ),
+		'desc'    => __( 'Set color for the slider pagination dots.', 'woo-product-slider' ),
 		'default' => '#cccccc'
 	) );
 	$this->metaboxform->color( array(
 		'id'      => 'wps_pagination_active_color',
 		'type'    => 'color',
-		'name'    => __( 'Pagination Dots Active Background', 'woo-product-slider' ),
-		'desc'    => __( 'Used as the pagination dots active background color.', 'woo-product-slider' ),
+		'name'    => __( 'Dots Active Color', 'woo-product-slider' ),
+		'desc'    => __( 'Set active color for the slider pagination dots.', 'woo-product-slider' ),
 		'default' => '#333333'
 	) );
+	echo '<div class="sp-wps-element sp-field-subheading">Miscellaneous</div>',
 	$this->metaboxform->checkbox( array(
 		'id'      => 'wps_touch_swipe',
 		'name'    => __( 'Touch Swipe', 'woo-product-slider' ),

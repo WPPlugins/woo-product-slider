@@ -54,12 +54,12 @@ div.sp-wps-help p {
     line-height: 1.5;
     font-size: 14px;
 }
-div.sp-wps-help .feature-section .sp-wps-feature h3{
+div.sp-wps-help .feature-section .sp-wps-feature h3 {
     font-size: 16px;
     margin-top: 18px;
 }
 
-div.sp-wps-help .feature-section i.sp-wps-font-icon{
+div.sp-wps-help .feature-section i.fa {
     font-size: 30px;
     display: block;
     color: #b25676;
