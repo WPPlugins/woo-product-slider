@@ -1,11 +1,12 @@
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
 /**
  * Product Slider for WooCommerce - route class
+ *
  * @since 2.0
  */
 class SP_WPS_Router {

@@ -1,11 +1,12 @@
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly
+	exit; // Exit if accessed directly.
 }
 
 /**
  * This files is to create meta boxes for shortcode
+ *
  * @package woo-product-slider
  */
 class SP_WPS_MetaBox {
@@ -50,9 +51,11 @@ class SP_WPS_MetaBox {
 	 * @since 2.0
 	 */
 	public function add_generator_meta_box() {
-		add_meta_box( 'sp_wps_shortcode_options', __( 'Shortcode Options', 'woo-product-slider' ), array(
-			$this, 'sp_wps_shortcode_meta_boxes'
-		), 'sp_wps_shortcodes', 'normal', 'default'
+		add_meta_box(
+			'sp_wps_shortcode_options', __( 'Shortcode Options', 'woo-product-slider' ), array(
+				$this,
+				'sp_wps_shortcode_meta_boxes',
+			), 'sp_wps_shortcodes', 'normal', 'default'
 		);
 	}
 
@@ -80,7 +83,7 @@ class SP_WPS_MetaBox {
 			return;
 		}
 
-		// Check if nonce is set
+		// Check if nonce is set.
 		if ( ! isset( $_POST['sp_wps_shortcodes_nonce_name'], $_POST['sp_wps_meta_box'] ) ) {
 			return;
 		}
@@ -89,8 +92,7 @@ class SP_WPS_MetaBox {
 			return;
 		}
 
-
-		// Check if user has permissions to save data
+		// Check if user has permissions to save data.
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}

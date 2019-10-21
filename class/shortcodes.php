@@ -1,6 +1,7 @@
 <?php
 /**
  * This is to register the shortcode generator post type.
+ *
  * @package woo-product-slider
  */
 

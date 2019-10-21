@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * This is file define the fields of the meta boxes
+ *
  * @package post-carousel
  */
 class SP_WPS_MetaBoxForm {
@@ -57,7 +58,7 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$default_value = isset( $args['default'] ) ? $args['default'] : '';
+		$default_value        = isset( $args['default'] ) ? $args['default'] : '';
 
 		echo $this->field_before( $args );
 		echo sprintf( '<input type="text" class="sp-wps-color-picker" value="%1$s" id="%2$s" name="%3$s" data-default-color="%4$s">', $value, $args['id'], $name, $default_value );
@@ -75,8 +76,8 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value, $after ) = $this->field_common( $args );
-		$min = isset( $args['min'] ) ? $args['min'] : null;
-		$max = isset( $args['max'] ) ? $args['max'] : null;
+		$min                          = isset( $args['min'] ) ? $args['min'] : null;
+		$max                          = isset( $args['max'] ) ? $args['max'] : null;
 
 		echo $this->field_before( $args );
 		echo sprintf( '<input type="number" class="sp-wps-input-number" value="%1$s" id="%2$s" name="%3$s">%4$s', $value, $args['id'], $name, $after );
@@ -94,7 +95,7 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value, $after ) = $this->field_common( $args );
-		$checked = ( $value == 'on' ) ? ' checked' : '';
+		$checked                      = ( $value == 'on' ) ? ' checked' : '';
 
 		echo $this->field_before( $args );
 		echo sprintf( '<input type="hidden" name="%1$s" value="off">', $name );
@@ -103,7 +104,7 @@ class SP_WPS_MetaBoxForm {
 	}
 
 	/**
-	 * select
+	 * Select
 	 *
 	 * @param array $args
 	 */
@@ -113,16 +114,38 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
-		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select" %3$s>', $name, $args['id'],
-            $multiple );
+		echo sprintf(
+			'<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select" %3$s>', $name, $args['id'],
+			$multiple
+		);
 		foreach ( $args['options'] as $key => $option ) {
 			$selected = ( $value == $key ) ? ' selected="selected"' : '';
 			echo sprintf( '<option value="%1$s" %3$s>%2$s</option>', $key, $option, $selected );
 		}
 		echo '</select>';
+		echo $this->field_after();
+	}
+
+	/**
+	 * Layout Preset
+	 *
+	 * @param array $args
+	 */
+	public function layout( array $args ) {
+		if ( ! isset( $args['id'], $args['name'] ) ) {
+			return;
+		}
+
+		echo $this->field_before( $args );
+		echo '<div class="sp-field-image-select">';
+		foreach ( $args['options'] as $key => $option ) {
+			$selected = ( $args['default'] == $key ) ? ' checked="checked"' : '';
+			echo '<label><input type="radio" name="' . $key . '" value="' . $key . '"' . $selected . '/><img src="' . $option . '" alt="' . $key . '" /><p><b>' . $key . '</b></p><span class="sp-wcsp-layout-before"><i class="fa fa-check" aria-hidden="true"></i></span></label>';
+		}
+		echo '</div>';
 		echo $this->field_after();
 	}
 
@@ -137,11 +160,13 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
-		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select" %3$s>', $name, $args['id'],
-            $multiple ); ?>
+		echo sprintf(
+			'<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select" %3$s>', $name, $args['id'],
+			$multiple
+		); ?>
 		<option value="product_slider">Product</option>
 		<option value="category_slider" disabled>Category (Pro)</option>
 		<?php
@@ -160,7 +185,7 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
 		echo '<div class="sp_wps_font_field">
@@ -234,17 +259,18 @@ class SP_WPS_MetaBoxForm {
 		}
 
 		list( $name, $value ) = $this->field_common( $args );
-		$multiple = isset( $args['multiple'] ) ? 'multiple' : '';
+		$multiple             = isset( $args['multiple'] ) ? 'multiple' : '';
 
 		echo $this->field_before( $args );
-		echo sprintf( '<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select wps_products_from" %3$s>', $name, $args['id'],
-            $multiple ); ?>
+		echo sprintf(
+			'<select name="%1$s" id="%2$s" class="sp-wps-input-text sp-wps-select wps_products_from" %3$s>', $name, $args['id'],
+			$multiple
+		);
+		?>
 		<option value="latest">Latest</option>
 		<option value="featured" disabled>Featured (Pro)</option>
 		<option value="products_from_category" disabled>Category (Pro)</option>
-		
 		<option value="products_from_tag" disabled>Tag (Pro)</option>
-		
 		<option value="best_selling" disabled>Best Selling (Pro)</option>
 		<option value="related_products" disabled>Related (Pro)</option>
 		<option value="upsells" disabled>Upsells (Pro)</option>
@@ -292,7 +318,7 @@ class SP_WPS_MetaBoxForm {
 
 
 	private function field_before( $args ) {
-		$table = '';
+		$table  = '';
 		$table .= sprintf( '<div class="sp-wps-element sp-wps-input-group" id="field-%s">', $args['id'] );
 		$table .= sprintf( '<div class="sp-wps-input-label">' );
 		$table .= sprintf( '<label for="%1$s"><h4>%2$s</h4></label>', $args['id'], $args['name'] );

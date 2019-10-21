@@ -263,6 +263,7 @@ div#wps-slider-section .sp-wps-theme_two .wpsf-product:hover .sp-wps-product-det
 div#wps-slider-section .sp-wps-theme_three .wpsf-product .sp-wps-product-image-area{
     border: 1px solid #dddddd;
     position: relative;
+    overflow: hidden;
 }
 div#wps-slider-section .sp-wps-theme_three .wpsf-product .sp-wps-product-details{
     position: absolute;

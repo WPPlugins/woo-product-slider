@@ -3,17 +3,16 @@
  * Plugin Name:     Product Slider for WooCommerce
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
  * Description:     Slide your WooCommerce Products in a tidy and professional slider or carousel with an easy-to-use and intuitive Shortcode Generator. Highly customizable and No coding required!
- * Version:         2.1.13
+ * Version:         2.1.14
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPLv3
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * WC requires at least: 2.6.0
- * WC tested up to: 3.6.5
+ * WC tested up to: 3.7.0
  * Text Domain:     woo-product-slider
  * Domain Path:     /languages
  */
-
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
@@ -32,7 +31,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 *
 		 * @var string
 		 */
-		public $version = '2.1.13';
+		public $version = '2.1.14';
 
 		/**
 		 * @var SP_WPS_MetaBox $metabox
@@ -126,6 +125,7 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 * @since 2.0
 		 */
 		public function define_constants() {
+			$this->define( 'SP_WPS_NAME', 'woo-product-slider' );
 			$this->define( 'SP_WPS_VERSION', $this->version );
 			$this->define( 'SP_WPS_PATH', plugin_dir_path( __FILE__ ) );
 			$this->define( 'SP_WPS_URL', plugin_dir_url( __FILE__ ) );

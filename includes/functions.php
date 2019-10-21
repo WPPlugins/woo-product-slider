@@ -43,16 +43,16 @@ class SP_Woo_Product_Slider_Functions {
 	 * Initialize the class
 	 */
 	public function __construct() {
-		add_action('admin_menu', array($this, 'admin_menu'));
-		add_filter('admin_footer_text', array($this, 'admin_footer'), 1, 2);
-		add_action('admin_notices', array($this, 'pro_admin_notice'));
+		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
+		add_filter( 'admin_footer_text', array( $this, 'admin_footer' ), 1, 2 );
+		add_action( 'admin_notices', array( $this, 'pro_admin_notice' ) );
 	}
 
 	/**
 	 * Show admin notice if pro version is active
 	 */
 	function pro_admin_notice() {
-		if (class_exists('SP_WooCommerce_Product_Slider_PRO')) {
+		if ( class_exists( 'SP_WooCommerce_Product_Slider_PRO' ) ) {
 			?>
 			<div class="notice notice-error is-dismissible">
 				<p><b>Product Slider for WooCommerce</b> free version is active. Please, deactivate the free version to get better performance of the pro version.</p>
@@ -65,7 +65,7 @@ class SP_Woo_Product_Slider_Functions {
 	 * Admin Menu
 	 */
 	function admin_menu() {
-		add_submenu_page('edit.php?post_type=sp_wps_shortcodes', __( 'Product Slider for WooCommerce Help', 'woo-product-slider' ), __( 'Help', 'woo-product-slider' ), 'manage_options', 'wps_help', array( $this, 'help_page_callback' ));
+		add_submenu_page( 'edit.php?post_type=sp_wps_shortcodes', __( 'Product Slider for WooCommerce Help', 'woo-product-slider' ), __( 'Help', 'woo-product-slider' ), 'manage_options', 'wps_help', array( $this, 'help_page_callback' ) );
 	}
 
 	/**
@@ -100,7 +100,7 @@ class SP_Woo_Product_Slider_Functions {
 						<i class="fa fa-file-text"></i>
 						<h3>Looking for Documentation?</h3>
 						<p>We have detailed documentation on every aspects of Product Slider for WooCommerce.</p>
-						<a href="https://shapedplugin.com/docs/woocommerce-product-slider/" target="_blank" class="button button-primary">Documentation</a>
+						<a href="https://shapedplugin.com/docs/docs/woocommerce-product-slider/" target="_blank" class="button button-primary">Documentation</a>
 					</div>
 				</div>
 				<div class="col">
@@ -305,7 +305,7 @@ class SP_Woo_Product_Slider_Functions {
 	 */
 	public function admin_footer( $text ) {
 		if ( 'sp_wps_shortcodes' == get_post_type() ) {
-			$url = 'https://wordpress.org/support/plugin/woo-product-slider/reviews/?filter=5#new-post';
+			$url  = 'https://wordpress.org/support/plugin/woo-product-slider/reviews/?filter=5#new-post';
 			$text = sprintf( __( 'If you like <strong>Product Slider for WooCommerce</strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'woo-product-slider' ), $url );
 		}
 

@@ -1,10 +1,10 @@
 <?php
 /**
  * This file is to display upgrade to pro tab.
+ *
  * @package woo-product-slider
  */
 ?>
-
 
 <div id="sp-wps-tab-5" class="sp-wps-mbf-tab-content">
 	<div class="sp-wps-upgrade-header">
@@ -13,7 +13,7 @@
 			<div class="sp-wps-col-lg-7">
 				<h1 class="sp-wps-upgrade-title">with PRO Version you get more Advanced Functionality & Flexibility</h1>
 				<h4 class="sp-wps-upgrade-subtitle">Upgrade to <b>PRO</b> Version of  <b>Product Slider for WooCommerce</b>  to benefit
-                    from all features!</h4>
+					from all features!</h4>
 			</div>
 			<div class="sp-wps-col-lg-5">
 				<a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/"
@@ -25,12 +25,12 @@
 	</div>
 	<div class="sp-wps-upgrade-body">
 		<div class="sp-wps-section-feature-icon text-center"><img
-				src="<?php echo SP_WPS_URL . 'admin/assets/images/pro-feature.png' ?>" alt=""></div>
+				src="<?php echo SP_WPS_URL . 'admin/assets/images/pro-feature.png'; ?>" alt=""></div>
 		<h2 class="sp-wps-section-title text-center">PREMIUM FEATURES</h2>
 		<div class="wpsp-option">
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
-					<img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss1.png' ?>" alt="">
+					<img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss1.png'; ?>" alt="">
 				</div>
 
 			</div>
@@ -40,7 +40,7 @@
 					<h4><i>(Make your Site a Professional & Quality Appearance)</i></h4>
 					<p>Ready themes with product content layout styles, animations hover effects, overlay effects, unlimited colors & styling with borders and background, fonts, text-transform, size as well as millions of possibilities with live preview.</p>
 
-                    <p>Product Slider Pro for WooCommerce comes with 30+ amazing ready pre-defined theme styles which are fully customizable directly from the plugin settings panel. You can choose any theme styles or more from several theme styles to fit your requirements. These themes can help you make your website a professional & quality appearance. Stand out with your products from the crowds!</p>
+					<p>Product Slider Pro for WooCommerce comes with 30+ amazing ready pre-defined theme styles which are fully customizable directly from the plugin settings panel. You can choose any theme styles or more from several theme styles to fit your requirements. These themes can help you make your website a professional & quality appearance. Stand out with your products from the crowds!</p>
 				</div>
 
 			</div>
@@ -57,16 +57,16 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss2.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss2.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss3.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss3.png'; ?>"
+												alt=""></div>
 
 			</div>
 			<div class="sp-wps-col-lg-2">
@@ -75,9 +75,9 @@
 					<h4><i>(Control on Standard Desktop, Tablet & Mobile)</i></h4>
 					<p>Product Slider Pro for WooCommerce is 100% responsive and using intuitive breakpoints settings that you can customise the number of slides displayed on a desktop, tablet, and mobile.</p>
 
-                    <p>Total control on your carousel at any resolution! With the premium version of the plugin, you can set the number of product columns to show simultaneously in the carousel according to the specific device resolution.</p>
+					<p>Total control on your carousel at any resolution! With the premium version of the plugin, you can set the number of product columns to show simultaneously in the carousel according to the specific device resolution.</p>
 
-                    <p>Three sizes are generally considered: Standard Desktop (desktop for the screen smaller than 1100px), tablet (tablet for the screen smaller than 990px) and mobile (mobile for the screen smaller than 650px).</p>
+					<p>Three sizes are generally considered: Standard Desktop (desktop for the screen smaller than 1100px), tablet (tablet for the screen smaller than 990px) and mobile (mobile for the screen smaller than 650px).</p>
 				</div>
 
 			</div>
@@ -92,15 +92,15 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss4.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss4.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss5.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss5.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -122,21 +122,21 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss6.png' ?>" alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss6.png'; ?>" alt=""></div>
 
 			</div>
 		</div>
 		
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss7.png' ?>" alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss7.png'; ?>" alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
 					<h2>UPSELLS & CROSS-SELLS </h2>
 					<p>Upsells are products that you recommend instead of the currently viewed product. They are typically products that are more profitable or better quality or more expensive. Depending on your theme template, these products display on the single product page underneath the product’s description.</p>
 
-                    <p>Cross-sells are products that you promote in the cart, based on the current product. They are typically complementary items. For example, if you are selling a laptop, cross-sells might be a protective case or stickers or a special adapter.</p>
+					<p>Cross-sells are products that you promote in the cart, based on the current product. They are typically complementary items. For example, if you are selling a laptop, cross-sells might be a protective case or stickers or a special adapter.</p>
 
 					<p>With this premium plugin, You can display Upsells & Cross-Sells slider easily and increase conversion and purchases of your shop or website.</p>
 				</div>
@@ -150,23 +150,23 @@
 				<div class="sp-wps-content">
 					<h2>BEST SELLING PRODUCTS</h2>
 					<p>You can display best selling products in a slider on the product page, dedicated best sellers page, or in any widget even anywhere you want. With the Pro version, you will be able to display those products which are mostly sold on your
-                        site or shop. </p>
+						site or shop. </p>
 
 					<p>Also, you can showcase the best selling products on the homepage or on any other page of your website or shop. That's super easy!</p>
 				</div>
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss8.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss8.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss9.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss9.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -187,15 +187,15 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss10.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss10.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss11.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss11.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -224,15 +224,15 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss12.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss12.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss13.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss13.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -259,16 +259,16 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss14.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss14.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss15.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss15.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -293,16 +293,16 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss16.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss16.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss17.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss17.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -325,16 +325,16 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss18.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss18.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss19.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss19.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -353,15 +353,15 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss20.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss20.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss21.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss21.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -384,15 +384,15 @@
 
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss22.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss22.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss23.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss23.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -411,16 +411,16 @@
 			</div>
 			</div>
 			<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss24.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss24.png'; ?>"
+												alt=""></div>
 
 			</div>
 		</div>
 		
 		<div class="wpsp-option">
 		<div class="sp-wps-col-lg-2">
-				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss25.png' ?>"
-				                                alt=""></div>
+				<div class="sp-wps-content"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/upgrade-ss25.png'; ?>"
+												alt=""></div>
 			</div>
 			<div class="sp-wps-col-lg-2">
 				<div class="sp-wps-content">
@@ -437,25 +437,25 @@
 		<div class="sp-wps-video-tutorial text-center">
 			<h2>Watch the Video</h2>
 			<div class="sp-wps-video-tutorial-video">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/N26gMvfeGiw" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/N26gMvfeGiw" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 			</div>
 		</div>
 
 	</div>
 	<div class="sp-wps-upgrade-footer text-center">
 		<div class="wps-overlay-color"></div>
-		<div class="sp-wps-client-thumb"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/thumb.png' ?>" alt=""></div>
+		<div class="sp-wps-client-thumb"><img src="<?php echo SP_WPS_URL . 'admin/assets/images/thumb.png'; ?>" alt=""></div>
 		<h2>Join the 15000+ Happy Users</h2>
 		<p>Ready to take advantage of all of the amazing features packed into <b>Product Slider Pro for WooCommerce</b> for?
-            We hope so! Pick up a license Today and start actually having fun building product sliders!</p>
+			We hope so! Pick up a license Today and start actually having fun building product sliders!</p>
 		<a href="https://shapedplugin.com/plugin/woocommerce-product-slider-pro/"
 		   class="button button-large free-upgrade-btn upgrade-btn" target="_blank">Get PRO Version Now!</a><a
 			href="https://shapedplugin.com/demo/woocommerce-product-slider-pro/"
 			class="button button-large free-upgrade-btn demo-btn" target="_blank">All Features & Demo</a>
 
-        <p class="sp-wps-footer-text">Every purchase comes with access to our incredibly <b>Top-notch Support</b> with
-            lightening-fast response
-            time and <b>100%
-                satisfaction rate</b>. </p>
+		<p class="sp-wps-footer-text">Every purchase comes with access to our incredibly <b>Top-notch Support</b> with
+			lightening-fast response
+			time and <b>100%
+				satisfaction rate</b>. </p>
 	</div>
 </div>

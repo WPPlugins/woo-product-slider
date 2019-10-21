@@ -1,5 +1,5 @@
 <?php
-// Make sure we don't expose any info if called directly
+// Make sure we don't expose any info if called directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -11,6 +11,7 @@ if ( ! class_exists( 'SP_WPS_MCE_Shortcode_list' ) ) {
 
 		/**
 		 * Initiator
+		 *
 		 * @since 2.0
 		 */
 		public static function init() {
@@ -19,6 +20,7 @@ if ( ! class_exists( 'SP_WPS_MCE_Shortcode_list' ) ) {
 
 		/**
 		 * Constructor
+		 *
 		 * @since 2.0
 		 */
 		public function __construct() {
@@ -56,6 +58,7 @@ if ( ! class_exists( 'SP_WPS_MCE_Shortcode_list' ) ) {
 
 		/**
 		 * Function to fetch cpt posts list
+		 *
 		 * @since  2.0
 		 * @return string
 		 */
@@ -64,15 +67,17 @@ if ( ! class_exists( 'SP_WPS_MCE_Shortcode_list' ) ) {
 			global $wpdb;
 			$cpt_type        = $post_type;
 			$cpt_post_status = 'publish';
-			$cpt             = $wpdb->get_results( $wpdb->prepare(
-				"SELECT ID, post_title
+			$cpt             = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT ID, post_title
 					FROM $wpdb->posts 
 					WHERE $wpdb->posts.post_type = %s
 					AND $wpdb->posts.post_status = %s
 					ORDER BY ID DESC",
-				$cpt_type,
-				$cpt_post_status
-			) );
+					$cpt_type,
+					$cpt_post_status
+				)
+			);
 
 			$list = array();
 
@@ -91,6 +96,7 @@ if ( ! class_exists( 'SP_WPS_MCE_Shortcode_list' ) ) {
 
 		/**
 		 * Function to fetch buttons
+		 *
 		 * @since  2.0
 		 * @return string
 		 */
@@ -104,6 +110,7 @@ if ( ! class_exists( 'SP_WPS_MCE_Shortcode_list' ) ) {
 
 		/**
 		 * Function to output button list ajax script
+		 *
 		 * @since  2.0
 		 * @return string
 		 */
