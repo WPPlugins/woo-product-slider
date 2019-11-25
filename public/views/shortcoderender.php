@@ -119,80 +119,70 @@ class SP_WPS_ShortCode {
 		wp_enqueue_script( 'sp-wps-slick-min-js' );
 		wp_enqueue_script( 'sp-wps-slick-config-js' );
 
+		$output = '';
 		/**
 		 * Dynamic style.
 		 */
 		require SP_WPS_PATH . 'public/views/dynamic-style.php';
 
 		$slider_data = 'data-slick=\'{"dots": ' . $wps_show_pagination . ', "pauseOnHover": ' . $wps_pause_on_hover . ', "slidesToShow": ' . $wps_number_of_column . ', "speed": ' . $wps_scroll_speed . ', "arrows": ' . $wps_show_navigation . ', "autoplay": ' . $wps_auto_play . ', "autoplaySpeed": ' . $wps_auto_play_speed . ', "swipe": ' . $wps_touch_swipe . ', "draggable": ' . $wps_mouse_draggable . ', "rtl": ' . $wps_rtl . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $wps_number_of_column_desktop . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $wps_number_of_column_tablet . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $wps_number_of_column_mobile . ' } } ] }\'';
-		?>
 
-		<div id="wps-slider-section" class="wps-slider-section wps-slider-section-<?php echo esc_attr( $post_id ); ?>">
-			<?php if ( 'true' == $wps_slider_title ) { ?>
-				<h2 class="sp-woo-product-slider-section-title"><?php echo esc_html( get_the_title( $post_id ) ); ?></h2>
-			<?php }; ?>
-			<div id="sp-woo-product-slider-<?php echo esc_attr( $post_id ); ?>" class="wps-product-section sp-wps-<?php echo esc_html( $wps_themes ); ?>" <?php echo $slider_data; ?>>
-				<?php
-				if ( $que->have_posts() ) {
-					while ( $que->have_posts() ) :
-						$que->the_post();
-						global $product;
-						?>
-						<div class="wpsf-product">
-							<div class="sp-wps-product-image-area">
-								<a href="<?php echo esc_url( get_the_permalink() ); ?>">
-									<?php
-									if ( has_post_thumbnail( $que->post->ID ) ) {
-										$product_thumb          = 'shop_catalog_image_size';
-										$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
-										echo get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
-									} else {
-										echo '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
-									}
-									?>
-								</a>
-								<div class="sp-wps-product-details">
-									<div class="sp-wps-product-details-inner">
-										<?php if ( 'true' == $wps_product_name ) { ?>
-											<div class="wpsf-product-title"><a href="<?php echo esc_url( get_the_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a></div>
-											<?php
-										}
-										if ( 'true' == $wps_product_price && class_exists( 'WooCommerce' ) && $price_html = $product->get_price_html() ) {
-											?>
-											<div class="wpsf-product-price"><?php echo $price_html; ?></div>
-											<?php
-										}
-										if ( class_exists( 'WooCommerce' ) && 'true' == $wps_product_rating ) {
-											$average = $product->get_average_rating();
-											if ( $average > 0 ) {
-												echo '<div class="star-rating" title="' . esc_html__( 'Rated', 'woo-product-slider' ) . ' ' . $average . '' . esc_html__( ' out of 5', 'woo-product-slider' ) . '"><span style="width:' . ( ( $average / 5 ) * 100 ) . '%"><strong itemprop="ratingValue" class="rating">' . $average . '</strong> ' . esc_html__( 'out of 5', 'woo-product-slider' ) . '</span></div>';
-											}
-										}
-										if ( 'true' == $wps_add_to_cart ) {
-											?>
-											<div class="wpsf-cart-button"><?php echo do_shortcode( '[add_to_cart id="' . get_the_ID() . '" show_price="false"]' ); ?></div>
-											<?php
-										}
-										?>
-									</div>
-								</div>
-							</div>
-						</div>
+		$output .= '<div id="wps-slider-section" class="wps-slider-section wps-slider-section-' . esc_attr( $post_id ) . '">';
+		if ( 'true' == $wps_slider_title ) {
+			$output .= '<h2 class="sp-woo-product-slider-section-title">' . esc_html( get_the_title( $post_id ) ) . '</h2>';
+		}
+			$output .= '<div id="sp-woo-product-slider-' . esc_attr( $post_id ) . '" class="wps-product-section sp-wps-' . esc_html( $wps_themes ) . '" ' . $slider_data . '>';
 
-						<?php
-					endwhile;
+		if ( $que->have_posts() ) {
+			while ( $que->have_posts() ) :
+				$que->the_post();
+				global $product;
+
+				$output     .= '<div class="wpsf-product">';
+				$output     .= '<div class="sp-wps-product-image-area">';
+				$output .= '<a href="' . esc_url( get_the_permalink() ) . '">';
+				if ( has_post_thumbnail( $que->post->ID ) ) {
+					$product_thumb          = 'shop_catalog_image_size';
+					$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
+					$output                .= get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
 				} else {
-					?>
-					<h2 class="sp-not-found-any-product-f"><?php esc_html_e( 'No products found', 'woo-product-slider' ); ?></h2>
-					<?php
+					$output .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
 				}
-				?>
-			</div>
-		</div>
+				$output .= '</a>';
+				$output .= '<div class="sp-wps-product-details">';
+				$output .= '<div class="sp-wps-product-details-inner">';
+				if ( 'true' == $wps_product_name ) {
+					$output .= '<div class="wpsf-product-title"><a href="' . esc_url( get_the_permalink() ) . '">' . esc_html( get_the_title() ) . '</a></div>';
+				}
+				if ( 'true' == $wps_product_price && class_exists( 'WooCommerce' ) && $price_html = $product->get_price_html() ) {
+					$output .= '<div class="wpsf-product-price">' . $price_html . '</div>';
+				}
+				if ( class_exists( 'WooCommerce' ) && 'true' == $wps_product_rating ) {
+					$average = $product->get_average_rating();
+					if ( $average > 0 ) {
+						$output .= '<div class="star-rating" title="' . esc_html__( 'Rated', 'woo-product-slider' ) . ' ' . $average . '' . esc_html__( ' out of 5', 'woo-product-slider' ) . '"><span style="width:' . ( ( $average / 5 ) * 100 ) . '%"><strong itemprop="ratingValue" class="rating">' . $average . '</strong> ' . esc_html__( 'out of 5', 'woo-product-slider' ) . '</span></div>';
+					}
+				}
+				if ( 'true' == $wps_add_to_cart ) {
+					$output .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '" show_price="false"]' ) . '</div>';
+				}
 
-		<?php
+				$output .= '</div>';// sp-wps-product-details-inner.
+				$output .= '</div>';// sp-wps-product-details.
+				$output .= '</div>';// sp-wps-product-image-area.
+				$output .= '</div>';// wpsf-product.
+
+					endwhile;
+		} else {
+			$output .= '<h2 class="sp-not-found-any-product-f">' . esc_html__( 'No products found', 'woo-product-slider' ) . '</h2>';
+		}
+
+		$output .= '</div>';
+		$output .= '</div>';
+
 		wp_reset_query();
 
+		return $output;
 	}
 
 	/**
