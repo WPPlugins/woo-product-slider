@@ -66,4 +66,4 @@ if ( 'true' == $wps_add_to_cart ) {
     }';
 }
 
-echo '<style type="text/css">' . $dynamic_style . '</style>';
+$output .= '<style type="text/css">' . $dynamic_style . '</style>';

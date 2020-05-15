@@ -123,7 +123,9 @@ class SP_WPS_ShortCode {
 		/**
 		 * Dynamic style.
 		 */
-		require SP_WPS_PATH . 'public/views/dynamic-style.php';
+		ob_start();
+			require SP_WPS_PATH . 'public/views/dynamic-style.php';
+		ob_end_flush();
 
 		$slider_data = 'data-slick=\'{"dots": ' . $wps_show_pagination . ', "pauseOnHover": ' . $wps_pause_on_hover . ', "slidesToShow": ' . $wps_number_of_column . ', "speed": ' . $wps_scroll_speed . ', "arrows": ' . $wps_show_navigation . ', "autoplay": ' . $wps_auto_play . ', "autoplaySpeed": ' . $wps_auto_play_speed . ', "swipe": ' . $wps_touch_swipe . ', "draggable": ' . $wps_mouse_draggable . ', "rtl": ' . $wps_rtl . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $wps_number_of_column_desktop . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $wps_number_of_column_tablet . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $wps_number_of_column_mobile . ' } } ] }\'';
 
@@ -138,8 +140,8 @@ class SP_WPS_ShortCode {
 				$que->the_post();
 				global $product;
 
-				$output     .= '<div class="wpsf-product">';
-				$output     .= '<div class="sp-wps-product-image-area">';
+				$output .= '<div class="wpsf-product">';
+				$output .= '<div class="sp-wps-product-image-area">';
 				$output .= '<a href="' . esc_url( get_the_permalink() ) . '">';
 				if ( has_post_thumbnail( $que->post->ID ) ) {
 					$product_thumb          = 'shop_catalog_image_size';
@@ -180,7 +182,7 @@ class SP_WPS_ShortCode {
 		$output .= '</div>';
 		$output .= '</div>';
 
-		wp_reset_query();
+		wp_reset_postdata();
 
 		return $output;
 	}
