@@ -49,6 +49,7 @@ class SP_WPS_ShortCode {
 	 * Shortcode
 	 *
 	 * @param $attributes
+	 *
 	 * @return string
 	 */
 	public function wps_shortcode( $attributes ) {
@@ -59,64 +60,130 @@ class SP_WPS_ShortCode {
 			), $attributes, 'woo_product_slider'
 		);
 
-		$post_id = $attributes['id'];
+		$post_id        = $attributes['id'];
+		$shortcode_data = get_post_meta( $post_id, 'sp_wps_shortcode_options', true );
 
-		$wps_number_of_total_products = intval( get_post_meta( $post_id, 'wps_number_of_total_products', true ) );
-		$wps_number_of_column         = intval( get_post_meta( $post_id, 'wps_number_of_column', true ) );
-		$wps_number_of_column_desktop = intval( get_post_meta( $post_id, 'wps_number_of_column_desktop', true ) );
-		$wps_number_of_column_tablet  = intval( get_post_meta( $post_id, 'wps_number_of_column_tablet', true ) );
-		$wps_number_of_column_mobile  = intval( get_post_meta( $post_id, 'wps_number_of_column_mobile', true ) );
-		$wps_auto_play_speed          = intval( get_post_meta( $post_id, 'wps_auto_play_speed', true ) );
-		$wps_scroll_speed             = intval( get_post_meta( $post_id, 'wps_scroll_speed', true ) );
-		$wps_product_name_font_size   = intval( get_post_meta( $post_id, 'wps_product_name_font_size', true ) );
-		$wps_slider_title_font_size   = intval( get_post_meta( $post_id, 'wps_slider_title_font_size', true ) );
+		// General Settings.
+		$theme_style              = ( isset( $shortcode_data['theme_style'] ) ? $shortcode_data['theme_style'] : 'theme_one' );
+		$product_type             = ( isset( $shortcode_data['product_type'] ) ? $shortcode_data['product_type'] : 'latest_products' );
+		$number_of_total_products = ( isset( $shortcode_data['number_of_total_products'] ) ? $shortcode_data['number_of_total_products'] : 16 );
+		$number_of_column         = ( isset( $shortcode_data['number_of_column'] ) ? $shortcode_data['number_of_column'] : '' );
+		$product_order_by         = ( isset( $shortcode_data['product_order_by'] ) ? $shortcode_data['product_order_by'] : 'date' );
+		$product_order            = ( isset( $shortcode_data['product_order'] ) ? $shortcode_data['product_order'] : 'DESC' );
+		$preloader                = ( isset( $shortcode_data['preloader'] ) ? $shortcode_data['preloader'] : false );
 
-		$wps_slider_title_color             = get_post_meta( $post_id, 'wps_slider_title_color', true );
-		$wps_themes                         = get_post_meta( $post_id, 'wps_themes', true );
-		$wps_nav_arrow_color                = get_post_meta( $post_id, 'wps_nav_arrow_color', true );
-		$wps_nav_arrow_bg                   = get_post_meta( $post_id, 'wps_nav_arrow_bg', true );
-		$wps_pagination_color               = get_post_meta( $post_id, 'wps_pagination_color', true );
-		$wps_pagination_active_color        = get_post_meta( $post_id, 'wps_pagination_active_color', true );
-		$wps_product_name_color             = get_post_meta( $post_id, 'wps_product_name_color', true );
-		$wps_product_name_hover_color       = get_post_meta( $post_id, 'wps_product_name_hover_color', true );
-		$wps_price_color                    = get_post_meta( $post_id, 'wps_price_color', true );
-		$wps_discount_price_color           = get_post_meta( $post_id, 'wps_discount_price_color', true );
-		$wps_add_to_cart_color              = get_post_meta( $post_id, 'wps_add_to_cart_color', true );
-		$wps_add_to_cart_bg                 = get_post_meta( $post_id, 'wps_add_to_cart_bg', true );
-		$wps_add_to_cart_border_color       = get_post_meta( $post_id, 'wps_add_to_cart_border_color', true );
-		$wps_add_to_cart_hover_color        = get_post_meta( $post_id, 'wps_add_to_cart_hover_color', true );
-		$wps_add_to_cart_hover_bg           = get_post_meta( $post_id, 'wps_add_to_cart_hover_bg', true );
-		$wps_add_to_cart_border_hover_color = get_post_meta( $post_id, 'wps_add_to_cart_border_hover_color', true );
+		// Slider Controls.
+		$auto_play         = ( isset( $shortcode_data['carousel_auto_play'] ) && $shortcode_data['carousel_auto_play'] ? 'true' : 'false' );
+		$auto_play_speed   = ( isset( $shortcode_data['carousel_auto_play_speed'] ) ? $shortcode_data['carousel_auto_play_speed'] : 3000 );
+		$scroll_speed      = ( isset( $shortcode_data['carousel_scroll_speed'] ) ? $shortcode_data['carousel_scroll_speed'] : 600 );
+		$pause_on_hover    = ( isset( $shortcode_data['carousel_pause_on_hover'] ) && $shortcode_data['carousel_pause_on_hover'] ? 'true' : 'false' );
+		$carousel_infinite = ( isset( $shortcode_data['carousel_infinite'] ) && $shortcode_data['carousel_infinite'] ? 'true' : 'false' );
+		$rtl_mode          = ( isset( $shortcode_data['rtl_mode'] ) && $shortcode_data['rtl_mode'] ? 'true' : 'false' );
+		$the_rtl           = ( 'true' === $rtl_mode ) ? ' dir="rtl"' : ' dir="ltr"';
+		$navigation_data   = ( isset( $shortcode_data['navigation_arrow'] ) ? $shortcode_data['navigation_arrow'] : '' );
+		switch ( $navigation_data ) {
+			case 'true':
+				$navigation        = 'true';
+				$navigation_mobile = 'true';
+				break;
+			case 'hide_on_mobile':
+				$navigation        = 'true';
+				$navigation_mobile = 'false';
+				break;
+			default:
+				$navigation        = 'false';
+				$navigation_mobile = 'false';
+		}
+		$nav_arrow_colors = ( isset( $shortcode_data['navigation_arrow_colors'] ) ? $shortcode_data['navigation_arrow_colors'] : '' );
+		$pagination_data  = ( isset( $shortcode_data['pagination'] ) ? $shortcode_data['pagination'] : '' );
+		switch ( $pagination_data ) {
+			case 'true':
+				$pagination        = 'true';
+				$pagination_mobile = 'true';
+				break;
+			case 'hide_on_mobile':
+				$pagination        = 'true';
+				$pagination_mobile = 'false';
+				break;
+			default:
+				$pagination        = 'false';
+				$pagination_mobile = 'false';
+		}
+		$pagination_dots_bg        = ( isset( $shortcode_data['pagination_dots_bg'] ) ? $shortcode_data['pagination_dots_bg'] : '#cccccc' );
+		$pagination_dots_active_bg = ( isset( $shortcode_data['pagination_dots_active_bg'] ) ? $shortcode_data['pagination_dots_active_bg'] : '#333333' );
+		$carousel_swipe            = ( isset( $shortcode_data['carousel_swipe'] ) && $shortcode_data['carousel_swipe'] ? 'true' : 'false' );
+		$carousel_draggable        = ( isset( $shortcode_data['carousel_draggable'] ) && $shortcode_data['carousel_draggable'] ? 'true' : 'false' );
 
-		$wps_slider_title    = $this->get_meta( $post_id, 'wps_slider_title', 'true' );
-		$wps_add_to_cart     = $this->get_meta( $post_id, 'wps_add_to_cart', 'true' );
-		$wps_product_rating  = $this->get_meta( $post_id, 'wps_product_rating', 'true' );
-		$wps_product_price   = $this->get_meta( $post_id, 'wps_product_price', 'true' );
-		$wps_product_name    = $this->get_meta( $post_id, 'wps_product_name', 'true' );
-		$wps_auto_play       = $this->get_meta( $post_id, 'wps_auto_play', 'true' );
-		$wps_pause_on_hover  = $this->get_meta( $post_id, 'wps_pause_on_hover', 'true' );
-		$wps_show_navigation = $this->get_meta( $post_id, 'wps_show_navigation', 'true' );
-		$wps_show_pagination = $this->get_meta( $post_id, 'wps_show_pagination', 'true' );
-		$wps_touch_swipe     = $this->get_meta( $post_id, 'wps_touch_swipe', 'true' );
-		$wps_mouse_draggable = $this->get_meta( $post_id, 'wps_mouse_draggable', 'true' );
-		$wps_rtl             = $this->get_meta( $post_id, 'wps_rtl', 'true' );
+		// Display Options.
+		$slider_title                   = ( isset( $shortcode_data['slider_title'] ) ? $shortcode_data['slider_title'] : false );
+		$product_name                   = ( isset( $shortcode_data['product_name'] ) ? $shortcode_data['product_name'] : true );
+		$product_price                  = ( isset( $shortcode_data['product_price'] ) ? $shortcode_data['product_price'] : true );
+		$product_del_price_color        = ( isset( $shortcode_data['product_del_price_color'] ) ? $shortcode_data['product_del_price_color'] : '#888888' );
+		$product_rating                 = ( isset( $shortcode_data['product_rating'] ) ? $shortcode_data['product_rating'] : true );
+		$product_rating_colors          = ( isset( $shortcode_data['product_rating_colors'] ) ? $shortcode_data['product_rating_colors'] : '' );
+		$add_to_cart_button             = ( isset( $shortcode_data['add_to_cart_button'] ) ? $shortcode_data['add_to_cart_button'] : true );
+		$add_to_cart_button_color       = ( isset( $shortcode_data['add_to_cart_button_color'] ) ? $shortcode_data['add_to_cart_button_color'] : '#444444' );
+		$add_to_cart_button_hover_color = ( isset( $shortcode_data['add_to_cart_button_hover_color'] ) ? $shortcode_data['add_to_cart_button_hover_color'] : '#ffffff' );
+		$add_to_cart_button_bg          = ( isset( $shortcode_data['add_to_cart_button_bg'] ) ? $shortcode_data['add_to_cart_button_bg'] : 'transparent' );
+		$add_to_cart_button_hover_bg    = ( isset( $shortcode_data['add_to_cart_button_hover_bg'] ) ? $shortcode_data['add_to_cart_button_hover_bg'] : '#222222' );
+		$add_to_cart_border             = ( isset( $shortcode_data['add_to_cart_border'] ) ? $shortcode_data['add_to_cart_border'] : '' );
 
-		$args = array(
+		// Image Settings.
+		$product_image        = ( isset( $shortcode_data['product_image'] ) ? $shortcode_data['product_image'] : '' );
+		$product_image_border = ( isset( $shortcode_data['product_image_border'] ) ? $shortcode_data['product_image_border'] : '' );
+		$image_sizes          = ( isset( $shortcode_data['image_sizes'] ) ? $shortcode_data['image_sizes'] : 'full' );
+
+		// Typography.
+		$slider_title_typography  = ( isset( $shortcode_data['slider_title_typography'] ) ? $shortcode_data['slider_title_typography'] : '' );
+		$product_name_typography  = ( isset( $shortcode_data['product_name_typography'] ) ? $shortcode_data['product_name_typography'] : '' );
+		$product_price_typography = ( isset( $shortcode_data['product_price_typography'] ) ? $shortcode_data['product_price_typography'] : '' );
+
+		$arg = array(
 			'post_type'      => 'product',
-			'orderby'        => get_post_meta( $post_id, 'wps_order_by', true ),
-			'order'          => get_post_meta( $post_id, 'wps_order', true ),
-			'posts_per_page' => $wps_number_of_total_products,
+			'post_status'    => 'publish',
+			'orderby'        => $product_order_by,
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+			'posts_per_page' => $number_of_total_products,
+		);
+		if ( 'featured_products' === $product_type ) {
+			$product_visibility_term_ids = wc_get_product_visibility_term_ids();
+			$arg['tax_query'][]          = array(
+				'taxonomy' => 'product_visibility',
+				'field'    => 'term_taxonomy_id',
+				'terms'    => $product_visibility_term_ids['featured'],
+			);
+		}
+		$viewed_products = get_posts(
+			$arg
 		);
 
-		$que = new WP_Query( $args );
+		$args = [];
+		if ( $viewed_products ) {
+			$args = array(
+				'post_type'   => 'product',
+				'post_status' => 'publish',
+				'orderby'     => $product_order_by,
+				'order'       => $product_order,
+				'post__in'    => $viewed_products,
+			);
+		}
 
+		$que             = new WP_Query( $args );
+		$setting_options = get_option( 'sp_woo_product_slider_options' );
 		/**
 		 * Enqueue style and scripts.
 		 */
-		wp_enqueue_style( 'sp-wps-slick' );
-		wp_enqueue_style( 'sp-wps-font-awesome' );
+		if ( $setting_options['enqueue_font_awesome'] ) {
+			wp_enqueue_style( 'sp-wps-font-awesome' );
+		}
+		if ( $setting_options['enqueue_slick_css'] ) {
+			wp_enqueue_style( 'sp-wps-slick' );
+		}
 		wp_enqueue_style( 'sp-wps-style' );
-		wp_enqueue_script( 'sp-wps-slick-min-js' );
+		if ( $setting_options['enqueue_slick_js'] ) {
+			wp_enqueue_script( 'sp-wps-slick-min-js' );
+		}
 		wp_enqueue_script( 'sp-wps-slick-config-js' );
 
 		$output = '';
@@ -127,13 +194,21 @@ class SP_WPS_ShortCode {
 			require SP_WPS_PATH . 'public/views/dynamic-style.php';
 		ob_end_flush();
 
-		$slider_data = 'data-slick=\'{"dots": ' . $wps_show_pagination . ', "pauseOnHover": ' . $wps_pause_on_hover . ', "slidesToShow": ' . $wps_number_of_column . ', "speed": ' . $wps_scroll_speed . ', "arrows": ' . $wps_show_navigation . ', "autoplay": ' . $wps_auto_play . ', "autoplaySpeed": ' . $wps_auto_play_speed . ', "swipe": ' . $wps_touch_swipe . ', "draggable": ' . $wps_mouse_draggable . ', "rtl": ' . $wps_rtl . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $wps_number_of_column_desktop . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $wps_number_of_column_tablet . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $wps_number_of_column_mobile . ' } } ] }\'';
+		$slider_data  = 'data-slick=\'{"dots": ' . $pagination . ', "pauseOnHover": ' . $pause_on_hover . ', "infinite": ' . $carousel_infinite . ', "slidesToShow": ' . $number_of_column['number1'] . ', "speed": ' . $scroll_speed . ', "arrows": ' . $navigation . ', "autoplay": ' . $auto_play . ', "autoplaySpeed": ' . $auto_play_speed . ', "swipe": ' . $carousel_swipe . ', "draggable": ' . $carousel_draggable . ', "rtl": ' . $rtl_mode . ',  "responsive": [ {"breakpoint": 1100, "settings": { "slidesToShow": ' . $number_of_column['number2'] . ' } }, {"breakpoint": 990, "settings": { "slidesToShow": ' . $number_of_column['number3'] . ' } }, {"breakpoint": 650, "settings": { "slidesToShow": ' . $number_of_column['number4'] . ', "dots": ' . $pagination_mobile . ', "arrows": ' . $navigation_mobile . ' } } ] }\'';
+		$slider_data .= ' data-preloader="' . $preloader . '"';
 
 		$output .= '<div id="wps-slider-section" class="wps-slider-section wps-slider-section-' . esc_attr( $post_id ) . '">';
-		if ( 'true' == $wps_slider_title ) {
+		if ( $slider_title ) {
 			$output .= '<h2 class="sp-woo-product-slider-section-title">' . esc_html( get_the_title( $post_id ) ) . '</h2>';
 		}
-			$output .= '<div id="sp-woo-product-slider-' . esc_attr( $post_id ) . '" class="wps-product-section sp-wps-' . esc_html( $wps_themes ) . '" ' . $slider_data . '>';
+		if ( $preloader ) {
+			$preloader_style = ( $preloader ) ? '' : 'display: none;';
+			$preloader_image = SP_WPS_URL . 'admin/assets/images/preloader.gif';
+			if ( ! empty( $preloader_image ) ) {
+				$output .= '<div class="wps-preloader" id="wps-preloader-' . $post_id . '" style="' . $preloader_style . '"><img src=" ' . $preloader_image . ' "/></div>';
+			}
+		}
+			$output .= '<div id="sp-woo-product-slider-' . esc_attr( $post_id ) . '" class="wps-product-section sp-wps-' . esc_attr( $theme_style ) . '" ' . $slider_data . ' ' . $the_rtl . '>';
 
 		if ( $que->have_posts() ) {
 			while ( $que->have_posts() ) :
@@ -142,30 +217,33 @@ class SP_WPS_ShortCode {
 
 				$output .= '<div class="wpsf-product">';
 				$output .= '<div class="sp-wps-product-image-area">';
-				$output .= '<a href="' . esc_url( get_the_permalink() ) . '">';
-				if ( has_post_thumbnail( $que->post->ID ) ) {
-					$product_thumb          = 'shop_catalog_image_size';
-					$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
-					$output                .= get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
-				} else {
-					$output .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
+				$output .= '<a href="' . esc_url( get_the_permalink() ) . '" class="wps-product-image">';
+				if ( $product_image ) {
+					if ( has_post_thumbnail( $que->post->ID ) ) {
+						$product_thumb          = $image_sizes;
+						$wps_product_image_size = apply_filters( 'sp_wps_product_image_size', $product_thumb );
+						$output                .= get_the_post_thumbnail( $que->post->ID, $wps_product_image_size, array( 'class' => 'wpsf-product-img' ) );
+					} else {
+						$output .= '<img id="place_holder_thm" src="' . wc_placeholder_img_src() . '" alt="Placeholder" />';
+					}
 				}
+
 				$output .= '</a>';
 				$output .= '<div class="sp-wps-product-details">';
 				$output .= '<div class="sp-wps-product-details-inner">';
-				if ( 'true' == $wps_product_name ) {
+				if ( $product_name ) {
 					$output .= '<div class="wpsf-product-title"><a href="' . esc_url( get_the_permalink() ) . '">' . esc_html( get_the_title() ) . '</a></div>';
 				}
-				if ( 'true' == $wps_product_price && class_exists( 'WooCommerce' ) && $price_html = $product->get_price_html() ) {
+				if ( $product_price && class_exists( 'WooCommerce' ) && $price_html = $product->get_price_html() ) {
 					$output .= '<div class="wpsf-product-price">' . $price_html . '</div>';
 				}
-				if ( class_exists( 'WooCommerce' ) && 'true' == $wps_product_rating ) {
+				if ( class_exists( 'WooCommerce' ) && $product_rating ) {
 					$average = $product->get_average_rating();
 					if ( $average > 0 ) {
 						$output .= '<div class="star-rating" title="' . esc_html__( 'Rated', 'woo-product-slider' ) . ' ' . $average . '' . esc_html__( ' out of 5', 'woo-product-slider' ) . '"><span style="width:' . ( ( $average / 5 ) * 100 ) . '%"><strong itemprop="ratingValue" class="rating">' . $average . '</strong> ' . esc_html__( 'out of 5', 'woo-product-slider' ) . '</span></div>';
 					}
 				}
-				if ( 'true' == $wps_add_to_cart ) {
+				if ( $add_to_cart_button ) {
 					$output .= '<div class="wpsf-cart-button">' . do_shortcode( '[add_to_cart id="' . get_the_ID() . '" show_price="false"]' ) . '</div>';
 				}
 
@@ -185,30 +263,6 @@ class SP_WPS_ShortCode {
 		wp_reset_postdata();
 
 		return $output;
-	}
-
-	/**
-	 * Get post meta by id and key
-	 */
-	public function get_meta( $post_id, $key, $default = null ) {
-		$meta = get_post_meta( $post_id, $key, true );
-		if ( empty( $meta ) && $default ) {
-			$meta = $default;
-		}
-
-		switch ( $meta ) {
-			case 'zero':
-				$meta = '0';
-				break;
-			case 'on':
-				$meta = 'true';
-				break;
-			case 'off':
-				$meta = 'false';
-				break;
-		}
-
-		return esc_attr( $meta );
 	}
 
 }

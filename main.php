@@ -3,15 +3,17 @@
  * Plugin Name:     Product Slider for WooCommerce
  * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
  * Description:     Slide your WooCommerce Products in a tidy and professional slider or carousel with an easy-to-use and intuitive Shortcode Generator. Highly customizable and No coding required!
- * Version:         2.1.16
+ * Version:         2.2.0
  * Author:          ShapedPlugin
  * Author URI:      http://shapedplugin.com/
  * License:         GPLv3
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
  * WC requires at least: 2.6.0
- * WC tested up to: 4.0.1
+ * WC tested up to: 4.1.0
  * Text Domain:     woo-product-slider
  * Domain Path:     /languages
+ *
+ * @package         Woo_Product_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,24 +21,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Handles core plugin hooks and action setup.
- *
- * @package woo-product-slider
- * @since 2.0
+ * The code that runs during plugin activation.
+ * This action is documented in includes/class-woo-product-slider-activator.php
  */
+function activate_woo_product_slider() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-product-slider-activator.php';
+	Woo_Product_Slider_Activator::activate();
+}
+
+/**
+ * The code that runs during plugin deactivation.
+ * This action is documented in includes/class-woo-product-slider-deactivator.php
+ */
+function deactivate_woo_product_slider() {
+	require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-product-slider-deactivator.php';
+	Woo_Product_Slider_Deactivator::deactivate();
+}
+
+register_activation_hook( __FILE__, 'activate_woo_product_slider' );
+register_deactivation_hook( __FILE__, 'deactivate_woo_product_slider' );
+
+require_once plugin_dir_path( __FILE__ ) . 'admin/views/models/classes/setup.class.php';
+require_once plugin_dir_path( __FILE__ ) . 'admin/views/settings.config.php';
+require_once plugin_dir_path( __FILE__ ) . 'admin/views/metabox.config.php';
+
 if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
+	/**
+	 * Plugin main class name.
+	 *
+	 * @since 2.0
+	 * @package    Woo_Product_Slider
+	 * @author     ShapedPlugin <support@shapedplugin.com>
+	 */
 	class SP_WooCommerce_Product_Slider {
 		/**
 		 * Plugin version
 		 *
 		 * @var string
 		 */
-		public $version = '2.1.16';
-
-		/**
-		 * @var SP_WPS_MetaBox $metabox
-		 */
-		public $metabox;
+		public $version = '2.2.0';
 
 		/**
 		 * @var SP_WPS_ShortCodes $shortcode
@@ -69,9 +92,16 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		/**
 		 * SP_WooCommerce_Product_Slider constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 			// Define constants.
 			$this->define_constants();
+
+			// The code that runs during plugin updates.
+			require_once SP_WPS_PATH . 'includes/class-woo-product-slider-updates.php';
+
+			// The class responsible for premium menu.
+			require_once SP_WPS_PATH . 'includes/class-woo-product-slider-premium.php';
+			new Woo_Product_Slider_Premium();
 
 			// Required class file include.
 			spl_autoload_register( array( $this, 'autoload' ) );
@@ -220,7 +250,6 @@ if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
 		 */
 		function instantiate() {
 
-			$this->metabox   = SP_WPS_MetaBox::getInstance();
 			$this->shortcode = SP_WPS_ShortCodes::getInstance();
 
 			do_action( 'sp_wps_instantiate', $this );

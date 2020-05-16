@@ -1,7 +1,7 @@
 <?php
 /**
  * This file render the shortcode to the frontend
- * @package woo-product-slider
+ * @package Woo_Product_Slider
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.

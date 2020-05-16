@@ -3,7 +3,7 @@ Contributors: shapedplugin
 Donate link: http://shapedplugin.com/donate
 Tags: woocommerce product slider, woocommerce products carousel, woocommerce product carousel slider, woocommerce widget product slider, product carousel, product slider, best woocommerce product slider, best product slider, product slider for woocommerce, product carousel for woocommerce, woocommerce category slider, woocommerce child category, woocommerce best selling products slider, upsells products, cross-sells related products, related products slider, specific products slider, on sale products display, woocommerce featured products carousel, woocommerce free products, woocommerce out of stock products, woocommerce products from category, woocommerce to rated products, woocommerce most viewed products, woocommerce products from attributes,simple product, grouped product, external/affiliate product, variable product, woo product slider
 Requires at least: 4.3
-Tested up to: 5.4
+Tested up to: 5.4.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -173,6 +173,27 @@ Thanks!
 
 
 == Changelog ==
+
+= 2.2.0 - May 14, 2020 =
+* New: Preloader option.
+* New: Featured products.
+* New: Product rating color option.
+* New: Add to Cart button border option.
+* New: Product image show/hide.
+* New: Product image border option.
+* New: Product image size option.
+* New: Product price font size option.
+* New: Slider infinite loop option.
+* New: Settings page(
+    1. FontAwesome CSS Enqueue/Dequeue option. 
+    2. Slick CSS Enqueue/Dequeue option. 
+    3. Slick JS Enqueue/Dequeue option. 
+    4. Custom CSS option.
+    )
+* Improved: Column(s) system.
+* Improved: Slider direction.
+* Improved: Slider navigation.
+* Improved: Slider pagination.
 
 = 2.1.16 - Nov 25, 2019 =
 * Fix: JSON error issue.

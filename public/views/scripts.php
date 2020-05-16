@@ -42,10 +42,13 @@ class SP_WPS_Front_Scripts {
 		wp_register_style( 'sp-wps-font-awesome', SP_WPS_URL . 'public/assets/css/font-awesome.min.css', array(), SP_WPS_VERSION );
 		wp_register_style( 'sp-wps-style', SP_WPS_URL . 'public/assets/css/style.min.css', array(), SP_WPS_VERSION );
 		wp_register_style( 'sp-wps-style-dep', SP_WPS_URL . 'public/assets/css/style-deprecated.min.css', array(), SP_WPS_VERSION );
+		include SP_WPS_PATH . '/includes/custom-css.php';
+		wp_add_inline_style( 'sp-wps-style', $custom_css );
+
 
 		// JS Files.
 		wp_register_script( 'sp-wps-slick-min-js', SP_WPS_URL . 'public/assets/js/slick.min.js', array( 'jquery' ), SP_WPS_VERSION, false );
-		wp_register_script( 'sp-wps-slick-config-js', SP_WPS_URL . 'public/assets/js/slick-config.min.js', array( 'sp-wps-slick-min-js' ), SP_WPS_VERSION, false );
+		wp_register_script( 'sp-wps-slick-config-js', SP_WPS_URL . 'public/assets/js/slick-config.min.js', array( 'jquery' ), SP_WPS_VERSION, false );
 
 	}
 

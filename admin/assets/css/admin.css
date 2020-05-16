@@ -51,6 +51,10 @@
 }
 
 /* Help Page */
+.sp_wps_shortcodes_page_wps_help .about-wrap h1 {
+    font-size: 2.6em;
+    font-weight: 500;
+}
 .sp-wps-text-center{
     text-align: center;
 }
@@ -173,6 +177,50 @@ div.sp-wps-help .sp-wps-upgrade-sticky-footer h3{
 
 div.sp-wps-help .sp-wps-upgrade-sticky-footer a.button{
     margin: 0 8px;
+}
+
+/* Premium */
+.sp-wps-upgrade>h1 {
+    font-size: 2.5em;
+    color: #444;
+    font-weight: 300;
+}
+.sp-wps-upgrade>h1 span {
+    font-weight: 400;
+}
+.sp-wps-upgrade ul {
+    margin-top: 0;
+}
+.sp-wps-upgrade .wps-upgrade-btn {
+    display: inline-block;
+    padding: 0 20px 0 0;
+}
+.sp-wps-join-community h2 {
+    font-size: 2em;
+}
+.sp-wps-upgrade .sp-wps-pro-features h2,
+.sp-wps-upgrade .sp-wps-promo-video-title {
+    font-size: 2.2em;
+    font-weight: 400;
+}
+.sp-wps-upgrade a.wps-upgrade-btn,
+.sp-wps-upgrade ul li.wps-upgrade-btn:first-child a {
+    background: #a46497;
+    padding: 0 15px;
+    line-height: 46px;
+    display: block;
+    color: #fff;
+    border-radius: 3px;
+    font-weight: 500;
+}
+.sp-wps-upgrade .wps-upgrade-btn a,
+.sp-wps-upgrade a.wps-upgrade-btn {
+    text-decoration: none;
+    text-align: center;
+    font-size: 16px;
+}
+.sp-wps-upgrade a.wps-upgrade-btn {
+    display: inline-block;
 }
 
 
