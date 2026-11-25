@@ -1,410 +1,147 @@
 <?php
 /**
- * Plugin Name:     Product Slider for WooCommerce
- * Plugin URI:      https://shapedplugin.com/plugin/woocommerce-product-slider-pro
- * Description:     Slide your WooCommerce Products in a tidy and professional slider or carousel with an easy-to-use and intuitive Shortcode Generator. Highly customizable and No coding required!
- * Version:         2.2.0
- * Author:          ShapedPlugin
- * Author URI:      http://shapedplugin.com/
+ * Plugin Name:     Reno Product Slider (formerly Product Slider for WooCommerce)
+ * Plugin URI:      https://renoproductslider.com/?ref=1
+ * Description:     Slide your WooCommerce Products in a tidy and professional slider or carousel with an easy-to-use and intuitive Shortcode Generator.
+ * Version:         2.9.3
+ * Author:          ShapedPlugin LLC
+ * Author URI:      https://shapedplugin.com/
  * License:         GPLv3
  * License URI:     https://www.gnu.org/licenses/gpl-3.0.html
- * WC requires at least: 2.6.0
- * WC tested up to: 4.1.0
+ * Requires at least: 5.3
+ * Requires PHP: 7.0
+ * Requires Plugins: woocommerce
+ * WC requires at least: 4.5
+ * WC tested up to: 11.3
  * Text Domain:     woo-product-slider
  * Domain Path:     /languages
  *
- * @package         Woo_Product_Slider
+ * @package         Reno_Product_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
+require_once __DIR__ . '/vendor/autoload.php';
+if ( ! defined( 'SP_WPS_NAME' ) ) {
+	define( 'SP_WPS_NAME', 'woo-product-slider' );
+}
+if ( ! defined( 'SP_WPS_VERSION' ) ) {
+	define( 'SP_WPS_VERSION', '2.9.3' );
+}
+if ( ! defined( 'SP_WPS_PATH' ) ) {
+	define( 'SP_WPS_PATH', plugin_dir_path( __FILE__ ) . 'src/' );
+}
+if ( ! defined( 'SP_WPS_URL' ) ) {
+	define( 'SP_WPS_URL', plugin_dir_url( __FILE__ ) . 'src/' );
+}
+if ( ! defined( 'SP_WPS_BASENAME' ) ) {
+	define( 'SP_WPS_BASENAME', plugin_basename( __FILE__ ) );
+}
 
-/**
- * The code that runs during plugin activation.
- * This action is documented in includes/class-woo-product-slider-activator.php
- */
-function activate_woo_product_slider() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-product-slider-activator.php';
-	Woo_Product_Slider_Activator::activate();
+// Load the shared "Variation Gallery Onboarding" module. Self-registers and, via
+// a version-guarded bootstrap, boots only once even if several ShapedPlugin
+// plugins bundle their own copy.
+//
+// Gated here as well as inside load.php: the loader's boot callback is defined by
+// whichever bundled copy is included first (function_exists guard), so a sibling
+// plugin shipping an older, ungated copy would otherwise boot the module on
+// frontend, REST and cron requests regardless of this copy's own gate. Every hook
+// the module registers is admin-only. is_admin() is true for admin-ajax.php, which
+// the install/activate handlers need.
+if ( is_admin() ) {
+	require_once SP_WPS_PATH . 'Admin/VariationGalleryOnboarding/load.php';
 }
 
 /**
- * The code that runs during plugin deactivation.
- * This action is documented in includes/class-woo-product-slider-deactivator.php
+ * Pro version check.
+ *
+ * Detection is independent of the Pro plugin's folder and main-file names:
+ * a hardcoded "woo-product-slider-pro/woo-product-slider-pro.php" match breaks
+ * whenever the Pro plugin is installed under a different directory (e.g. a
+ * GitHub/branch ZIP that extracts as "woo-product-slider-pro-<branch>"). We
+ * detect Pro by its runtime footprint first, then fall back to matching the
+ * Pro main-file basename anywhere in the active-plugins list.
+ *
+ * @return boolean
  */
-function deactivate_woo_product_slider() {
-	require_once plugin_dir_path( __FILE__ ) . 'includes/class-woo-product-slider-deactivator.php';
-	Woo_Product_Slider_Deactivator::deactivate();
+function is_woo_product_slider_pro_active() {
+	// Fast, name-independent path: the Pro plugin defines this constant (and the
+	// function below) the moment its main file loads. Pro is sorted before the
+	// free plugin in the active-plugins list, so it is already loaded here.
+	if ( defined( 'SP_WPSPRO_VERSION' ) || function_exists( 'sp_woo_product_slider_pro' ) ) {
+		return true;
+	}
+
+	// Load-order- and folder-name-independent fallback: scan every active plugin
+	// (per-site + network) and match the Pro main-file basename regardless of the
+	// directory that wraps it. The options are read directly rather than through
+	// is_plugin_active(), so wp-admin/includes/plugin.php is deliberately not
+	// loaded here — this function runs on every frontend request.
+	$active = (array) get_option( 'active_plugins', array() );
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	}
+
+	foreach ( $active as $plugin_file ) {
+		if ( 'woo-product-slider-pro.php' === basename( $plugin_file ) ) {
+			return true;
+		}
+	}
+
+	return false;
 }
 
-register_activation_hook( __FILE__, 'activate_woo_product_slider' );
-register_deactivation_hook( __FILE__, 'deactivate_woo_product_slider' );
-
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/models/classes/setup.class.php';
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/settings.config.php';
-require_once plugin_dir_path( __FILE__ ) . 'admin/views/metabox.config.php';
-
-if ( ! class_exists( 'SP_WooCommerce_Product_Slider' ) ) {
+if ( ! function_exists( 'woo_product_slider' ) ) {
 	/**
-	 * Plugin main class name.
+	 * Shortcode converter function
 	 *
-	 * @since 2.0
-	 * @package    Woo_Product_Slider
-	 * @author     ShapedPlugin <support@shapedplugin.com>
+	 * @param  int $id shortcode id.
+	 * @return void
 	 */
-	class SP_WooCommerce_Product_Slider {
-		/**
-		 * Plugin version
-		 *
-		 * @var string
-		 */
-		public $version = '2.2.0';
-
-		/**
-		 * @var SP_WPS_ShortCodes $shortcode
-		 */
-		public $shortcode;
-
-		/**
-		 * @var SP_WPS_Router $router
-		 */
-		public $router;
-
-		/**
-		 * @var null
-		 * @since 2.0
-		 */
-		protected static $_instance = null;
-
-		/**
-		 * @return SP_WooCommerce_Product_Slider
-		 * @since 2.0
-		 */
-		public static function instance() {
-			if ( is_null( self::$_instance ) ) {
-				self::$_instance = new SP_WooCommerce_Product_Slider();
-			}
-
-			return self::$_instance;
-		}
-
-		/**
-		 * SP_WooCommerce_Product_Slider constructor.
-		 */
-		public function __construct() {
-			// Define constants.
-			$this->define_constants();
-
-			// The code that runs during plugin updates.
-			require_once SP_WPS_PATH . 'includes/class-woo-product-slider-updates.php';
-
-			// The class responsible for premium menu.
-			require_once SP_WPS_PATH . 'includes/class-woo-product-slider-premium.php';
-			new Woo_Product_Slider_Premium();
-
-			// Required class file include.
-			spl_autoload_register( array( $this, 'autoload' ) );
-
-			// Include required files.
-			$this->includes();
-
-			// instantiate classes.
-			$this->instantiate();
-
-			// Initialize the filter hooks.
-			$this->init_filters();
-
-			// Initialize the action hooks.
-			$this->init_actions();
-		}
-
-		/**
-		 * Initialize WordPress filter hooks
-		 *
-		 * @return void
-		 */
-		function init_filters() {
-			add_filter( 'plugin_action_links', array( $this, 'add_plugin_action_links' ), 10, 2 );
-			add_filter( 'manage_sp_wps_shortcodes_posts_columns', array( $this, 'add_shortcode_column' ) );
-			add_filter( 'plugin_row_meta', array( $this, 'after_woo_product_slider_row_meta' ), 10, 4 );
-		}
-
-		/**
-		 * Initialize WordPress action hooks
-		 *
-		 * @return void
-		 */
-		function init_actions() {
-			add_action( 'plugins_loaded', array( $this, 'load_text_domain' ) );
-			add_action( 'manage_sp_wps_shortcodes_posts_custom_column', array( $this, 'add_shortcode_form' ), 10, 2 );
-			add_action( 'activated_plugin', array( $this, 'redirect_help_page' ) );
-			if ( ! in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
-				add_action( 'admin_notices', array( $this, 'error_admin_notice' ) );
-			}
-			// wqv plugin is not installed notice.
-			if ( empty( get_option( 'sp-wqv-notice-dismissed' ) ) ) {
-				add_action( 'admin_notices', array( $this, 'admin_notice' ) );
-			}
-			add_action( 'wp_ajax_dismiss_wqv_notice', array( $this, 'dismiss_wqv_notice' ) );
-		}
-
-		/**
-		 * Define constants
-		 *
-		 * @since 2.0
-		 */
-		public function define_constants() {
-			$this->define( 'SP_WPS_NAME', 'woo-product-slider' );
-			$this->define( 'SP_WPS_VERSION', $this->version );
-			$this->define( 'SP_WPS_PATH', plugin_dir_path( __FILE__ ) );
-			$this->define( 'SP_WPS_URL', plugin_dir_url( __FILE__ ) );
-			$this->define( 'SP_WPS_BASENAME', plugin_basename( __FILE__ ) );
-		}
-
-		/**
-		 * Define constant if not already set
-		 *
-		 * @since 2.0
-		 *
-		 * @param  string      $name
-		 * @param  string|bool $value
-		 */
-		public function define( $name, $value ) {
-			if ( ! defined( $name ) ) {
-				define( $name, $value );
-			}
-		}
-
-		/**
-		 * Load TextDomain for plugin.
-		 *
-		 * @since 2.0
-		 */
-		public function load_text_domain() {
-			load_textdomain( 'woo-product-slider', WP_LANG_DIR . '/woo-product-slider/languages/woo-product-slider-' . apply_filters( 'plugin_locale', get_locale(), 'woo-product-slider' ) . '.mo' );
-			load_plugin_textdomain( 'woo-product-slider', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-		}
-
-		/**
-		 * Add plugin action menu
-		 *
-		 * @param array  $links
-		 * @param string $file
-		 *
-		 * @return array
-		 */
-		public function add_plugin_action_links( $links, $file ) {
-
-			if ( $file == SP_WPS_BASENAME ) {
-				$new_links = sprintf( '<a href="%s">%s</a>', admin_url( 'post-new.php?post_type=sp_wps_shortcodes' ), __( 'Create Slider', 'woo-product-slider' ) );
-
-				array_unshift( $links, $new_links );
-
-				$links['go_pro'] = sprintf( '<a target="_blank" href="%1$s" style="color: #35b747; font-weight: 700;">Go Premium!</a>', 'https://shapedplugin.com/plugin/woocommerce-product-slider-pro' );
-			}
-
-			return $links;
-		}
-
-		/**
-		 * Add plugin row meta link
-		 *
-		 * @since 2.0
-		 *
-		 * @param $plugin_meta
-		 * @param $file
-		 *
-		 * @return array
-		 */
-
-		function after_woo_product_slider_row_meta( $plugin_meta, $file ) {
-			if ( $file == SP_WPS_BASENAME ) {
-				$plugin_meta[] = '<a href="https://shapedplugin.com/demo/woocommerce-product-slider-pro/" target="_blank">' . __( 'Live Demo', 'woo-product-slider' ) . '</a>';
-			}
-
-			return $plugin_meta;
-		}
-
-		/**
-		 * Autoload class files on demand
-		 *
-		 * @param string $class requested class name
-		 */
-		function autoload( $class ) {
-			$name = explode( '_', $class );
-			if ( isset( $name[2] ) ) {
-				$class_name = strtolower( $name[2] );
-				$filename   = SP_WPS_PATH . '/class/' . $class_name . '.php';
-
-				if ( file_exists( $filename ) ) {
-					require_once $filename;
-				}
-			}
-		}
-
-		/**
-		 * Instantiate all the required classes
-		 *
-		 * @since 2.0
-		 */
-		function instantiate() {
-
-			$this->shortcode = SP_WPS_ShortCodes::getInstance();
-
-			do_action( 'sp_wps_instantiate', $this );
-		}
-
-		/**
-		 * page router instantiate
-		 *
-		 * @since 2.0
-		 */
-		function page() {
-			$this->router = SP_WPS_Router::instance();
-
-			return $this->router;
-		}
-
-		/**
-		 * Include the required files
-		 *
-		 * @return void
-		 */
-		function includes() {
-			$this->page()->sp_wps_function();
-			$this->router->includes();
-		}
-
-		/**
-		 * ShortCode Column
-		 *
-		 * @param $columns
-		 *
-		 * @return array
-		 */
-		function add_shortcode_column() {
-			$new_columns['cb']        = '<input type="checkbox" />';
-			$new_columns['title']     = __( 'Slider Title', 'woo-product-slider' );
-			$new_columns['shortcode'] = __( 'Shortcode', 'woo-product-slider' );
-			$new_columns['']          = '';
-			$new_columns['date']      = __( 'Date', 'woo-product-slider' );
-
-			return $new_columns;
-		}
-
-		/**
-		 * @param $column
-		 * @param $post_id
-		 */
-		function add_shortcode_form( $column, $post_id ) {
-
-			switch ( $column ) {
-
-				case 'shortcode':
-					$column_field = '<input style="width: 270px;padding: 6px;" type="text" onClick="this.select();" readonly="readonly" value="[woo_product_slider ' . 'id=&quot;' . $post_id . '&quot;' . ']"/>';
-					echo $column_field;
-					break;
-				default:
-					break;
-
-			} // end switch
-
-		}
-
-		/**
-		 * Redirect after active
-		 *
-		 * @param $plugin
-		 */
-		function redirect_help_page( $plugin ) {
-			if ( $plugin == SP_WPS_BASENAME ) {
-				exit( wp_redirect( admin_url( 'edit.php?post_type=sp_wps_shortcodes&page=wps_help' ) ) );
-			}
-		}
-
-		/**
-		 * WooCommerce not installed error message
-		 */
-		public function error_admin_notice() {
-			$outline = '<div class="error"><p>' . __( 'Please install and activate <strong>WooCommerce</strong> plugin to make the <strong>Product Slider for WooCommerce</strong> work.', 'woo-product-slider' ) . '</p></div>';
-			echo $outline;
-		}
-
-		/**
-		 * Show notice if WQV plugin is not installed
-		 *
-		 * @since 2.1.11
-		 *
-		 * @return void
-		 */
-		public function admin_notice() {
-			if ( current_user_can( 'install_plugins' ) ) {
-
-				$action = empty( $_GET['sp-wqv'] ) ? '' : \sanitize_text_field( $_GET['sp-wqv'] );
-				$plugin = 'woo-quickview/woo-quick-view.php';
-				require_once SP_WPS_PATH . 'class/wqv.php';
-				$wqv_install = new SP_WPS_WQV();
-
-				if ( $action === 'install' ) {
-					$wqv_install->install_plugin( 'https://downloads.wordpress.org/plugin/woo-quickview.zip' );
-				} elseif ( $action === 'activate' ) {
-					$wqv_install->activate_wqv_plugin( $plugin );
-				}
-
-				if ( ! class_exists( 'SP_Woo_Quick_View_Pro' ) ) {
-					if ( \file_exists( WP_PLUGIN_DIR . '/' . $plugin ) ) {
-						if ( ! \is_plugin_active( $plugin ) ) {
-							$this->wqv_notice_message( 'activate' );
-						}
-					} else {
-						$this->wqv_notice_message( 'install' );
-					}
-				}
-			}
-		}
-
-		/**
-		 * WQV notice message
-		 *
-		 * @since 2.1.11
-		 *
-		 * @param String $type
-		 *
-		 * @return void
-		 */
-		public function wqv_notice_message( $type ) {
-			$actual_link = esc_url( ( isset( $_SERVER['HTTPS'] ) ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]" );
-			$sign        = empty( $_GET ) ? '?' : '&';
-
-			echo '<div class="updated notice is-dismissible notice-wqv"><p>';
-			echo __( 'Please ' . $type . ' <a href="' . $actual_link . $sign . 'sp-wqv=' . $type . '">WooCommerce Quick View</a> plugin to get the Quick View feature.', 'woo-product-slider' );
-			echo '</p></div>';
-		}
-
-		/**
-		 * Dismiss WQV notice message
-		 *
-		 * @since 2.1.11
-		 *
-		 * @return void
-		 */
-		public function dismiss_wqv_notice() {
-			update_option( 'sp-wqv-notice-dismissed', 1 );
-		}
-
+	function woo_product_slider( $id ) {
+		echo do_shortcode( '[reno_product_slider id="' . $id . '"]' );
 	}
 }
+
+// Declare that the plugin is compatible with WooCommerce High-Performance order storage feature.
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		}
+	}
+);
 
 /**
  * Returns the main instance.
  *
  * @since 2.0
- * @return SP_WooCommerce_Product_Slider
+ * @return WooProductSlider
  */
 function sp_woo_product_slider() {
-	return SP_WooCommerce_Product_Slider::instance();
+	if ( is_admin() ) {
+		/**
+		 * Shared ShapedPlugin BFCM notice. Only one notice renders even when
+		 * several ShapedPlugin free plugins are active.
+		 */
+		require_once SP_WPS_PATH . 'Admin/Notices/shapedplugin-bfcm-notice.php';
+
+		ShapedPlugin_BFCM_Notice_2026::register(
+			array(
+				'slug'       => 'woo-product-slider',
+				'name'       => 'Reno Product Slider Pro',
+				'image'      => SP_WPS_URL . 'Admin/assets/images/offer-banner/bfcm-notice-2026.webp',
+				'link'       => 'https://renoproductslider.com/pricing/?utm_source=dashboard&utm_medium=rps_dealbutton&utm_campaign=bfcm26',
+				'post_types' => array( 'sp_wps_shortcodes' ),
+			)
+		);
+	}
+
+	return ShapedPlugin\WooProductSlider\Includes\WooProductSlider::instance();
 }
 
-// sp_post_carousel instance.
-sp_woo_product_slider();
+if ( ! is_woo_product_slider_pro_active() ) {
+	sp_woo_product_slider();
+}
